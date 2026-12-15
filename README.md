@@ -155,6 +155,12 @@ dispositivo** y, desde la version 1.6, quedan **cifrados segun quien inicie sesi
 - **Registro de intercambios**: trazabilidad local de que se envio, a quien y cuando.
 - Avisos permanentes de que el canal debe contar con el consentimiento del centro y de
   que la funcion esta pendiente de validacion sanitaria.
+  - **Consulta**: comunicacion con tu equipo sanitario (mensajes, informes,
+  pautas, videovisita). Pendiente de validacion clinica.
+- **Acceso por perfiles**: usuario/contrasena con roles y datos cifrados
+  localmente (AES-256-GCM) por usuario. Sin recuperacion de contrasena.
+- **Modo demo**: entorno de pruebas aislado.
+
 
 ---
 

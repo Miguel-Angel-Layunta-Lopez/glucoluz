@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 Miguel Ángel Layunta López
+Copyright (c) 2026 Miguel Angel Layunta Lopez
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,19 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-NOTA SOBRE DATOS DE TERCEROS
-
-El código fuente de GlucoLuz se distribuye bajo la licencia MIT anterior.
-
-No obstante, la aplicación consulta la base de datos pública de Open Food
-Facts, cuyos datos se distribuyen bajo la Open Database License (ODbL) 1.0
-(https://opendatacommons.org/licenses/odbl/1-0/). Dichos datos no forman
-parte de este software y quedan sujetos a su propia licencia.
-
-Los valores de índice glucémico y composición de alimentos incluidos en la
-base de datos local son datos factuales recopilados de fuentes públicas
-(BEDCA y tablas internacionales de referencia) y se ofrecen con finalidad
-exclusivamente educativa.
