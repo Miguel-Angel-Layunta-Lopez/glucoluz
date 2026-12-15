@@ -1,17 +1,17 @@
 /* =========================================================
  GlucoLuz · Consulta + Ecosistema Re-Late + Acceso por roles
  + Boveda cifrada por perfil
- Version: 1.6.4-rc1  -  Autor: Miguel Angel Layunta Lopez
+ Version: 1.6.5-rc1  -  Autor: Miguel Angel Layunta Lopez
  Licencia: MIT
 
  INSTALACION: <script src="consulta.js"></script> tras <body>
  (o en <head>), ANTES del script principal de la app.
- Y en sw.js: VERSION = 'v1.6.4' y './consulta.js' en APP_SHELL.
+ Y en sw.js: VERSION = 'v1.6.5' y './consulta.js' en APP_SHELL.
  ========================================================= */
 (function () {
 'use strict';
 
-var VER = '1.6.4-rc1';
+var VER = '1.6.5-rc1';
 var ITER = 150000;
 var AUTO_LOCK_MIN = 15;
 var K = {
@@ -34,6 +34,7 @@ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m
 function norm(t) { return (t || '').replace(/\s+/g, ' ').trim(); }
 function uid() { return (crypto && crypto.randomUUID) ? crypto.randomUUID() : 'id' + Date.now() + Math.random().toString(36).slice(2, 7); }
 function fmtDate(ts) { var d = new Date(ts); return d.toLocaleDateString('es-ES') + ' ' + d.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }); }
+function panelDesc(p) { return p ? ('#' + (p.id || '(sin-id).') + (norm(p.className).split(' ')[0] || '')) : 'NINGUNO'; }
 
 var real = window.localStorage;
 function rLoad(k, d) { try { var v = JSON.parse(real.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
@@ -309,7 +310,6 @@ if (target) {
   target.insertBefore(out, target.firstChild);
   target.insertBefore(chip, out);
 } else {
-  /* boton flotante garantizado: siempre accesible */
   var f = document.createElement('button');
   f.id = 'gl-user-chip'; f.className = 'gl-user-chip gl-float';
   f.title = 'Bloquear sesion y cambiar de usuario';
@@ -362,8 +362,8 @@ var LINKS = { Comidas: ['nutricion', 'compra'], Salud: ['riesgo'], Consejos: ['e
 
 /* =========================================================
  5) INYECCION DE PESTANA Y ENLACES
- v1.6.4: mapeo de paneles por SONDEO (clic + observacion),
- ya no depende de adivinar ids o textos de los paneles.
+ v1.6.5: sondeo de paneles + perro guardian (re-inyecta si
+ la app re-renderiza) + arreglo de layout de la barra.
  ========================================================= */
 var TAB_LABELS = ['Comidas', 'Salud', 'Consejos'];
 var injected = false;
@@ -427,8 +427,6 @@ if (b) {
 return null;
 }
 
-/* Sondeo: pulsa cada boton de pestana, observa que .page se vuelve visible,
- asigna ese panel a la pestana y restaura la pestana original. */
 function probeMap() {
 if ($$('.page').length < 2) return;
 var before = visiblePages()[0] || null;
@@ -446,12 +444,30 @@ TAB_LABELS.forEach(function (l) {
   var m = map.filter(function (x) { return x.b === tabButtons[l]; })[0];
   if (m && m.p) tabPanels[l] = m.p;
 });
+var seen = {};
+map.forEach(function (x) { if (x.p) seen[uid()] = x.p; });
+var distinct = [];
+map.forEach(function (x) { if (x.p && distinct.indexOf(x.p) < 0) distinct.push(x.p); });
+if (distinct.length < 2) console.warn('[GlucoLuz·Consulta] el sondeo no distingue paneles (la app no alterna la visibilidad de .page). Enlaces solo en Consulta.');
 var orig = null;
-if (before) {
-  orig = map.filter(function (x) { return x.p === before; })[0];
-}
+if (before) orig = map.filter(function (x) { return x.p === before; })[0];
 if (orig && orig.b) orig.b.click();
 else if (btns[0]) btns[0].click();
+}
+
+function fixNavLayout() {
+if (!navEl || !myBtn || !document.body.contains(myBtn)) return;
+var r = myBtn.getBoundingClientRect();
+if (r.width > 0 && r.height > 0 && r.top < window.innerHeight) return;
+var disp = getComputedStyle(navEl).display;
+if (disp.indexOf('grid') === 0) {
+  navEl.style.gridTemplateColumns = 'repeat(' + navEl.children.length + ', minmax(0,1fr))';
+} else if (disp.indexOf('flex') === 0) {
+  myBtn.style.flex = '1 1 0';
+  navEl.style.flexWrap = 'nowrap';
+}
+var r2 = myBtn.getBoundingClientRect();
+if (!(r2.width > 0 && r2.height > 0)) myBtn.style.display = 'flex';
 }
 
 function diagTabs() {
@@ -462,8 +478,8 @@ $$('button, a, [class*="tab"], [role="tab"], nav *, .tabbar *').forEach(function
     out.push(e.tagName + '.' + (e.className || '-') + ' = "' + t + '"');
   }
 });
-out.push('-- paneles .page: ' + $$('.page').length +
-  ' | enlazados: ' + (Object.keys(tabPanels).filter(function (k) { return tabPanels[k]; }).join(',') || 'ninguno'));
+out.push('-- paneles .page: ' + $$('.page').length + ' | enlazados: ' +
+  TAB_LABELS.map(function (l) { return l + '=' + panelDesc(tabPanels[l]); }).join(', '));
 return out.slice(0, 40);
 }
 
@@ -481,14 +497,12 @@ if ($$('.page').length === 0 && !(tabPanels.Comidas || tabPanels.Salud || tabPan
 buildConsultaTab(ref);
 injected = true;
 if (!allMapped()) probeMap();
-finishLinks(0);
+injectEcoCards();
+if (!allMapped()) setTimeout(function () { probeMap(); injectEcoCards(); }, 1200);
+startWatchdog();
 console.info('[GlucoLuz·Consulta] ' + VER + ' activo. Pestana anadida a:', navEl.className || navEl.tagName,
-  '| paneles:', Object.keys(tabPanels).filter(function (k) { return tabPanels[k]; }).join(', ') || 'pendientes de sondeo');
+  '| paneles: ' + TAB_LABELS.map(function (l) { return l + '=' + panelDesc(tabPanels[l]); }).join(', '));
 return true;
-}
-function finishLinks(n) {
-if (allMapped() || n >= 8) { injectEcoCards(); return; }
-setTimeout(function () { probeMap(); injectEcoCards(); if (!allMapped()) finishLinks(n + 1); }, 800);
 }
 function attemptInject() {
 if (injected) return;
@@ -510,6 +524,59 @@ setTimeout(function () {
 }, 180000);
 }
 
+/* ---------- perro guardian: re-inyecta si la app borra lo nuestro ---------- */
+var watchdogOn = false, healTimer = null, healing = false;
+function startWatchdog() {
+if (watchdogOn || !window.MutationObserver) return;
+watchdogOn = true;
+new MutationObserver(function (muts) {
+  if (healing) return;
+  var mine = muts.some(function (m) {
+    return Array.prototype.slice.call(m.removedNodes).some(function (n) {
+      return n === myBtn || n === myPanel || (n.contains && (n.contains(myBtn) || n.contains(myPanel)));
+    });
+  });
+  clearTimeout(healTimer);
+  if (mine) healTimer = setTimeout(heal, 350);
+}).observe(document.body, { subtree: true, childList: true });
+}
+function pickRef() {
+var cands = [tabButtons.Consejos, tabButtons.Comidas, tabButtons.Salud];
+for (var i = 0; i < cands.length; i++) if (cands[i] && document.body.contains(cands[i])) return cands[i];
+return hitFor('Consejos') || hitFor('Comidas') || hitFor('Salud');
+}
+function heal() {
+if (!injected || healing) return;
+healing = true;
+try {
+  if (myBtn && !document.body.contains(myBtn)) {
+    var ref = pickRef();
+    if (ref && ref.parentNode) {
+      ref.parentNode.insertBefore(myBtn, ref.nextSibling);
+      fixNavLayout();
+      console.info('[GlucoLuz·Consulta] pestana re-inyectada (la app re-renderizo la barra)');
+    }
+  }
+  if (myPanel && !document.body.contains(myPanel)) {
+    var host = $('.page') ? $('.page').parentNode : ($('main') || document.body);
+    host.appendChild(myPanel);
+    console.info('[GlucoLuz·Consulta] panel Consulta re-inyectado');
+  }
+  var stale = false;
+  TAB_LABELS.forEach(function (l) {
+    if (tabPanels[l] && !document.body.contains(tabPanels[l])) { tabPanels[l] = null; stale = true; }
+  });
+  if (stale) {
+    TAB_LABELS.forEach(function (l) { if (!tabPanels[l]) tabPanels[l] = findPanel(l); });
+    if (!allMapped()) probeMap();
+    console.info('[GlucoLuz·Consulta] paneles re-enlazados: ' +
+      TAB_LABELS.map(function (l) { return l + '=' + panelDesc(tabPanels[l]); }).join(', '));
+  }
+  injectEcoCards();
+} catch (e) { console.warn('[GlucoLuz·Consulta] heal:', e); }
+healing = false;
+}
+
 function buildConsultaTab(ref) {
 var refPanel = tabPanels.Consejos || tabPanels.Comidas || $$('.page')[0] || null;
 myBtn = ref.cloneNode(true);
@@ -520,6 +587,7 @@ Array.prototype.slice.call(myBtn.attributes).forEach(function (at) {
   if (at.name.indexOf('data-') === 0 && /consej|comidas|salud/i.test(at.value)) at.value = 'consulta';
 });
 ref.parentNode.insertBefore(myBtn, ref.nextSibling);
+fixNavLayout();
 
 var newId = 'gl-page-consulta';
 if (refPanel && refPanel.id) { var nid = refPanel.id.replace(/consej|comidas|salud/i, 'consulta'); if (nid !== refPanel.id) newId = nid; }
@@ -585,15 +653,15 @@ myPanel.style.display = 'none';
 myBtn.classList.remove('gl-tab-active');
 var ac = detectActiveClass(); if (ac) myBtn.classList.remove(ac);
 var pc = detectPageActiveClass(); if (pc) myPanel.classList.remove(pc);
-/* devolver el control de visibilidad a la app (limpiar estilos inline) */
 allPanels().forEach(function (p) { if (p !== myPanel) p.style.display = ''; });
 }
 function injectEcoCards() {
-var mapped = 0;
+var present = [];
 Object.keys(LINKS).forEach(function (label) {
   var panel = tabPanels[label];
-  if (!panel) return;
-  mapped++;
+  if (!panel || !document.body.contains(panel)) return;
+  if (present.indexOf(panel) >= 0) return;
+  present.push(panel);
   if (panel.querySelector('.gl-eco')) return;
   var card = document.createElement('div');
   card.className = 'gl-card gl-eco';
@@ -602,10 +670,9 @@ Object.keys(LINKS).forEach(function (label) {
   if (header) header.insertAdjacentElement('afterend', card);
   else panel.insertBefore(card, panel.firstChild);
 });
-/* la tarjeta completa dentro de Consulta SOLO aparece si algun panel no se enlazo */
 var fb = $('#gl-eco-fallback', myPanel);
-if (fb) fb.style.display = (mapped === 3) ? 'none' : 'block';
-if (mapped) console.info('[GlucoLuz·Consulta] enlaces insertados en ' + mapped + ' pestana(s)');
+if (fb) fb.style.display = (present.length === 3) ? 'none' : 'block';
+if (present.length) console.info('[GlucoLuz·Consulta] enlaces en ' + present.length + ' panel(es): ' + present.map(panelDesc).join(', '));
 }
 function ecoCardHTML(keys) {
 return '<div class="gl-hd"><h3>Ecosistema Re-Late</h3><span class="gl-chip">apps complementarias</span></div>' +
@@ -1013,10 +1080,12 @@ isDemo: function () { return S.demo; },
 injected: function () { return injected; },
 panels: function () {
   var r = {};
-  Object.keys(tabPanels).forEach(function (k) { r[k] = tabPanels[k] ? (tabPanels[k].id || tabPanels[k].className) : null; });
+  TAB_LABELS.forEach(function (l) { r[l] = panelDesc(tabPanels[l]); });
+  r['mi pestana visible'] = !!(myBtn && document.body.contains(myBtn) && myBtn.getBoundingClientRect().width > 0);
   return r;
 },
 inject: function () { injected = false; injectTries = 0; return doInject(); },
+fix: function () { heal(); return this.panels(); },
 lock: lockNow,
 diag: diagTabs,
 vaultKeys: function () { return vkeys(); }
