@@ -7,9 +7,12 @@ y el proyecto se adhiere al [Versionado SemÃ¡ntico](https://semver.org/lang/es/)
 
 ---
 
-## [1.5.0] â€” 2026-11-23
+## [1.6.0] — 2026-11-24
 
 ### âœ¨ AÃ±adido
+- Capa de acceso local por roles (paciente, facultativo, enfermería, administración) con modo demo.
+- Pestaña **Consulta**: equipo sanitario, mensajes/informes por e-mail y WhatsApp, pautas por rol, videovisita y registro local de intercambios.
+- Enlaces al ecosistema Re-Late en Comidas, Salud y Consejos.
 - **EscÃ¡ner real de cÃ³digos de barras** con la cÃ¡mara del dispositivo.
   - Soporte de `BarcodeDetector` nativo (Chrome, Edge, Android) con los formatos EAN-13, EAN-8, UPC-A, UPC-E, Code 128 e ITF.
   - Respaldo con **ZXing 0.21.3** cargado desde CDN para iOS Safari y Firefox.
