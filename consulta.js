@@ -697,8 +697,14 @@ return '' +
   '- GlucoLuz es una herramienta de apoyo educativo: no diagnostica, no prescribe y no sustituye el criterio profesional.<br>' +
   '- Las pautas enviadas por este modulo son borradores de comunicacion: su validez clinica exige confirmacion por el canal oficial del centro.<br>' +
   '- El cifrado local protege el almacenamiento del dispositivo; no sustituye una autenticacion certificada ni un canal clinico seguro.<br>' +
-  '- Funcion pendiente de validacion sanitaria (MDR 2017/745) antes de su uso como producto sanitario.</p>' +
-'</div>';
+      '- Funcion pendiente de validacion sanitaria (MDR 2017/745) antes de su uso como producto sanitario.</p>' +
+    '<div class="gl-row" style="margin-top:10px">' +
+      '<a class="gl-btn ghost sm" style="text-decoration:none" href="manual-usuario.html">Manual de usuario</a>' +
+      '<a class="gl-btn ghost sm" style="text-decoration:none" href="manual-tecnico.html">Manual tecnico</a>' +
+    '</div>' +
+    '<p class="gl-note">Manuales incluidos en la app: funcionan sin conexion tras la primera visita. El IFU (manual de usuario) es parte de la documentacion exigida por el MDR.</p>' +
+  '</div>';
+
 }
 
 var TPL = {

@@ -1,9 +1,12 @@
 /* =========================================================
  GlucoLuz · Módulo Consulta + Ecosistema Re-Late
  + Acceso por roles + BÓVEDA CIFRADA POR PERFIL
- Versión: 1.6.6-rc2  ·  Autor: Miguel Ángel Layunta López
+ Versión: 1.6.7-rc1  ·  Autor: Miguel Ángel Layunta López
  Licencia: MIT
 ### Anadido
+- Manuales de usuario y tecnico (HTML autonomos, con QR y diseno de
+  impresion continua) enlazados desde la pestaana Consulta.
+- SECURITY.md: politica de divulgacion responsable y modelo de seguridad.
 - Pestana "Consulta": equipo sanitario, mensajes/informes (correo, WhatsApp,
   copiar), plantillas, pautas por rol, videovisita por enlace externo y
   registro local de intercambios.
@@ -20,7 +23,13 @@
   re-render de la aplicacion.
 
 ### Cambiado
-- sw.js: VERSION a v1.6.6 y consulta.js incluido en la cache de la app shell.
+- sw.js: VERSION a v1.6.7 y consulta.js incluido en la cache de la app shell.
+- sw.js: VERSION v1.6.7; los dos manuales entran en el precache (IFU
+  disponible offline).
+- consulta.js a 1.6.7-rc1.
+
+### Corregido
+- index.html: meta "mobile-web-app-capable" (elimina aviso de deprecacion).
 
 ### Avisos
 - Funciones pendientes de validacion clinica (MDR 2017/745).

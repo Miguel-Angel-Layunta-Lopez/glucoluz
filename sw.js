@@ -4,7 +4,7 @@
    Estrategia: app shell precacheado + network-first en navegación
    ========================================================= */
 
-const VERSION = 'v1.6.6';
+const VERSION = 'v1.6.7';
 const CACHE = 'glucoluz-' + VERSION;
 
 const APP_SHELL = [
@@ -17,6 +17,8 @@ const APP_SHELL = [
   './icons/apple-touch-icon.png',
   './icons/favicon-32.png'
   './consulta.js'
+  './manual-usuario.html',
+  './manual-tecnico.html',
 ];
 
 /* ---------- INSTALL ---------- */
