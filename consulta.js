@@ -6,7 +6,7 @@
 
  INSTALACION: <script src="consulta.js"></script> tras <body>
  (o en <head>), ANTES del script principal de la app.
- Y en sw.js: VERSION = 'v1.6.6' y './consulta.js' en APP_SHELL.
+ Y en sw.js: VERSION = 'v1.6.7' y './consulta.js' en APP_SHELL.
 
  NOVEDAD 1.6.6: la app recrea sus vistas en cada cambio de
  pestana (render por innerHTML). Este modulo ya no inyecta
@@ -16,7 +16,7 @@
 (function () {
 'use strict';
 
-var VER = '1.6.6-rc1';
+var VER = '1.6.7-rc1';
 var ITER = 150000;
 var AUTO_LOCK_MIN = 15;
 var K = {
