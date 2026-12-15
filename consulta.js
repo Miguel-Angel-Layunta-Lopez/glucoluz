@@ -1,17 +1,18 @@
 /* =========================================================
  GlucoLuz · Consulta + Ecosistema Re-Late + Acceso por roles
  + Boveda cifrada por perfil
- Version: 1.6.2-rc1  -  Autor: Miguel Angel Layunta Lopez
+ Version: 1.6.3-rc1  -  Autor: Miguel Angel Layunta Lopez
  Licencia: MIT
 
  INSTALACION: <script src="consulta.js"></script> lo antes
  posible (justo tras la apertura de <body> o en <head>),
  ANTES del script principal de la app.
+ Y en sw.js: VERSION = 'v1.6.3' y './consulta.js' en APP_SHELL.
  ========================================================= */
 (function () {
 'use strict';
 
-var VER = '1.6.2-rc1';
+var VER = '1.6.3-rc1';
 var ITER = 150000;
 var AUTO_LOCK_MIN = 15;
 var K = {
@@ -213,7 +214,7 @@ if (first) {
     (auth.users.length > 1 ? '<div class="gl-row" style="margin-bottom:10px">' + chips + '</div>' : '') +
     '<div class="gl-field"><label>Usuario</label><input id="gl-user" class="gl-in" autocomplete="username" value="' + esc(prefill || '') + '"></div>' +
     '<div class="gl-field"><label>Contrasena</label><input id="gl-pass" class="gl-in" type="password" autocomplete="current-password"></div>' +
-    '<label style="font-size:12px;color:var(--muted);display:flex;gap:6px;align-items:center;margin-bottom:6px"><input type="checkbox" id="gl-rem"> Recordar usuario en este dispositivo</label>' +
+    '<label style="font-size:12px;color:var(--muted,#64748b);display:flex;gap:6px;align-items:center;margin-bottom:6px"><input type="checkbox" id="gl-rem"> Recordar usuario en este dispositivo</label>' +
     '<div class="gl-err" id="gl-err"></div>' +
     '<div class="gl-row">' +
       '<button class="gl-btn primary" id="gl-login">Desbloquear</button>' +
@@ -272,24 +273,20 @@ on('gl-login', function () {
   var salt = u.salt ? unb64(u.salt) : new TextEncoder().encode('glucoluz-salt:' + u.u);
   deriveKey(pass, salt, u.iter || ITER).then(function (key) {
     var blobStr = real.getItem(vaultKey(u.u));
-    if (!blobStr) return { mirror: {} };
-    return decJSON(key, JSON.parse(blobStr)).then(function (m) { return { mirror: m }; });
+    if (!blobStr) return { key: key, mirror: {} };
+    return decJSON(key, JSON.parse(blobStr)).then(function (m) { return { key: key, mirror: m }; });
   }).then(function (res) {
-    var mirror = res.mirror || {};
-    return encJSON(key2(res, mirror), mirror).catch(function () { return null; }).then(function () {
-      setSession({ u: u.u, name: u.name, role: u.role, demo: false }, $('#gl-rem', ov).checked);
-      return exportRaw(res.key || key).then(function (kb) {
-        sessionStorage.setItem(K.key, kb);
-        sessionStorage.setItem(K.mirror, JSON.stringify(mirror));
-        location.reload();
-      });
+    setSession({ u: u.u, name: u.name, role: u.role, demo: false }, $('#gl-rem', ov).checked);
+    return exportRaw(res.key).then(function (kb) {
+      sessionStorage.setItem(K.key, kb);
+      sessionStorage.setItem(K.mirror, JSON.stringify(res.mirror));
+      location.reload();
     });
   }).catch(function (e) {
     console.error('[GlucoLuz·Vault] fallo de desbloqueo', e);
     $('#gl-login', ov).textContent = 'Desbloquear';
     $('#gl-err', ov).textContent = 'Contrasena incorrecta o boveda no disponible.';
   });
-  function key2(res) { return res.key; }
 });
 
 on('gl-demo', function () {
@@ -322,7 +319,7 @@ chip.textContent = (s.name || s.u) + ' - ' + r.label;
 }
 function renderDemoBanner() {
 var s = getSession(); if (!s) return;
-var main = $('main'); if (!main) return;
+var main = $('main') || document.body;
 var old = $('#gl-demo-banner'); if (old) old.remove();
 if (!s.demo) return;
 var b = document.createElement('div');
@@ -357,7 +354,7 @@ ejercicio: { name: 'Re-Late - Ejercicio Saludable',
 var LINKS = { Comidas: ['nutricion', 'compra'], Salud: ['riesgo'], Consejos: ['ejercicio'] };
 
 /* =========================================================
- 5) INYECCION DE PESTANA Y ENLACES (v2 robusta)
+ 5) INYECCION DE PESTANA Y ENLACES (v3: selectores exactos)
  ========================================================= */
 var TAB_LABELS = ['Comidas', 'Salud', 'Consejos'];
 var injected = false;
@@ -366,7 +363,16 @@ var injectTries = 0;
 
 function hitFor(label) {
 var low = label.toLowerCase();
-var cands = $$('button, a, [role="tab"], [class*="tab"], .tabbar > *, nav > *, main > *');
+/* A) selector exacto conocido: nav.tabbar > button.tab */
+var bar = document.querySelector('nav.tabbar');
+if (bar) {
+  var inBar = $$('button, a, [role="tab"]', bar).filter(function (e) {
+    return norm(e.textContent).toLowerCase() === low;
+  });
+  if (inBar.length) return inBar[0];
+}
+/* B) busqueda generica de respaldo */
+var cands = $$('button, a, [role="tab"], [class*="tab"], .tabbar > *, nav > *');
 var hits = [];
 cands.forEach(function (e) {
   if (!e || e.closest('#gl-overlay') || e.id === 'gl-btn-consulta' || e.id === 'gl-page-consulta') return;
@@ -382,17 +388,38 @@ hits = hits.filter(function (h) { return !hits.some(function (o) { return o.e !=
 hits.sort(function (a, b) { return (b.exact ? 1 : 0) - (a.exact ? 1 : 0); });
 return hits.length ? hits[0].e : null;
 }
+
 function findPanel(label) {
 var rx = { Comidas: /comid/i, Salud: /salud/i, Consejos: /consej/i }[label];
-var pool = $$('.page, main .page, main section, main [class*="page"]').filter(function (e) {
-  return (!e.id || e.id.indexOf('gl-') !== 0) && e.id !== 'gl-page-consulta';
-});
-return pool.filter(function (e) { return e.id && rx.test(e.id); })[0] ||
-       pool.filter(function (e) {
-         var h = e.querySelector('h1, h2, h3');
-         return h && norm(h.textContent).toLowerCase().indexOf(label.toLowerCase()) >= 0;
-       })[0] || null;
+var pool = $$('.page');
+if (!pool.length) pool = $$('main .page, main section, main [class*="page"], section[class*="page"]');
+pool = pool.filter(function (e) { return e.id !== 'gl-page-consulta'; });
+/* 1) por id */
+var byId = pool.filter(function (e) { return e.id && rx.test(e.id); })[0];
+if (byId) return byId;
+/* 2) por encabezado visible */
+var byHead = pool.filter(function (e) {
+  var h = e.querySelector('h1, h2, h3');
+  return h && norm(h.textContent).toLowerCase().indexOf(label.toLowerCase()) >= 0;
+})[0];
+if (byHead) return byHead;
+/* 3) por atributos del boton (data-*, aria-controls, href) */
+var b = tabButtons[label];
+if (b) {
+  var ids = [];
+  Array.prototype.slice.call(b.attributes).forEach(function (a) {
+    if ((a.name.indexOf('data-') === 0 || a.name === 'aria-controls') && a.value) ids.push(a.value);
+  });
+  var href = b.getAttribute('href');
+  if (href && href.charAt(0) === '#') ids.push(href.slice(1));
+  for (var i = 0; i < ids.length; i++) {
+    var el = document.getElementById(ids[i]) || document.getElementById('page-' + ids[i]) || document.getElementById('tab-' + ids[i]);
+    if (el) return el;
+  }
 }
+return null;
+}
+
 function diagTabs() {
 var out = [];
 $$('button, a, [class*="tab"], [role="tab"], nav *, .tabbar *').forEach(function (e) {
@@ -401,27 +428,24 @@ $$('button, a, [class*="tab"], [role="tab"], nav *, .tabbar *').forEach(function
     out.push(e.tagName + '.' + (e.className || '-') + ' = "' + t + '"');
   }
 });
+out.push('-- paneles .page: ' + $$('.page').length + ' | nav.tabbar: ' + (document.querySelector('nav.tabbar') ? 'SI' : 'NO'));
 return out.slice(0, 40);
 }
+
 function doInject() {
 TAB_LABELS.forEach(function (l) { tabButtons[l] = hitFor(l); });
 var found = TAB_LABELS.filter(function (l) { return tabButtons[l]; });
 if (found.length < 2) return false;
 var ref = tabButtons.Consejos || tabButtons.Comidas;
-navEl = ref.parentNode;
-var g = 0;
-while (navEl && navEl.parentElement && g++ < 8) {
-  if (found.every(function (l) { return navEl.contains(tabButtons[l]); })) break;
-  navEl = navEl.parentElement;
-}
+navEl = ref.closest('nav.tabbar') || ref.parentNode;
 TAB_LABELS.forEach(function (l) { tabPanels[l] = findPanel(l); });
 var anyPanel = tabPanels.Comidas || tabPanels.Salud || tabPanels.Consejos;
-if (!$$('.page').length && !anyPanel) return false;
+if ($$('.page').length === 0 && !anyPanel) return false;
 buildConsultaTab(ref);
 injectEcoCards();
 injected = true;
-console.info('[GlucoLuz·Consulta] ' + VER + ' activo. Pestana detectada via:', found.join(', '),
-  '| paneles:', Object.keys(tabPanels).filter(function (k) { return tabPanels[k]; }).join(', ') || '(ninguno: enlaces solo dentro de Consulta)');
+console.info('[GlucoLuz·Consulta] ' + VER + ' activo. Pestana anadida a:', navEl.className || navEl.tagName,
+  '| paneles enlazados:', Object.keys(tabPanels).filter(function (k) { return tabPanels[k]; }).join(', ') || '(los enlaces van dentro de Consulta)');
 return true;
 }
 function attemptInject() {
@@ -432,7 +456,7 @@ if (injectTries < 15) setTimeout(attemptInject, 900);
 else startDomWatcher();
 }
 function startDomWatcher() {
-console.warn('[GlucoLuz·Consulta] Barra no detectada aun. Observando DOM... (para depurar: GlucoLuzConsulta.diag())');
+console.warn('[GlucoLuz·Consulta] Barra no detectada aun. Observando DOM... (depurar: GlucoLuzConsulta.diag() o GlucoLuzConsulta.inject())');
 var t = null, mo = new MutationObserver(function () {
   clearTimeout(t);
   t = setTimeout(function () { if (injected) { mo.disconnect(); return; } injectTries++; if (injectTries < 25) doInject(); }, 1200);
@@ -443,6 +467,7 @@ setTimeout(function () {
   if (!injected) console.warn('[GlucoLuz·Consulta] No se detecto la barra tras 3 min. Candidatos:', diagTabs());
 }, 180000);
 }
+
 function buildConsultaTab(ref) {
 var refPanel = tabPanels.Consejos || tabPanels.Comidas || $$('.page')[0] || null;
 myBtn = ref.cloneNode(true);
@@ -457,10 +482,11 @@ ref.parentNode.insertBefore(myBtn, ref.nextSibling);
 var newId = 'gl-page-consulta';
 if (refPanel && refPanel.id) { var nid = refPanel.id.replace(/consej|comidas|salud/i, 'consulta'); if (nid !== refPanel.id) newId = nid; }
 myPanel = document.createElement('section');
-myPanel.className = (refPanel ? refPanel.className.replace(/active|hidden/g, '').trim() : 'page') + ' page';
+myPanel.className = 'page';
 myPanel.id = newId;
 myPanel.style.display = 'none';
-(refPanel ? refPanel.parentNode : $('main')).appendChild(myPanel);
+var host = refPanel ? refPanel.parentNode : ($('.page') ? $('.page').parentNode : ($('main') || document.body));
+host.appendChild(myPanel);
 myPanel.innerHTML = consultaHTML();
 
 myBtn.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); showMine(); });
@@ -471,7 +497,7 @@ if (navEl) navEl.addEventListener('click', function (e) {
 if (window.MutationObserver) {
   new MutationObserver(function () {
     if (myPanel && visible(myPanel) && allPanels().some(function (p) { return p !== myPanel && visible(p); })) hideMine();
-  }).observe(myPanel.parentNode, { subtree: true, attributes: true, attributeFilter: ['style', 'class'] });
+  }).observe(host, { subtree: true, attributes: true, attributeFilter: ['style', 'class'] });
 }
 }
 function allPanels() {
@@ -489,6 +515,18 @@ Object.keys(tabButtons).forEach(function (l) {
 for (var c in counts) if (counts[c] === 1) return c;
 return null;
 }
+function detectPageActiveClass() {
+var pages = $$('.page').filter(function (p) { return p !== myPanel; });
+if (pages.length < 2) return null;
+var vis = pages.filter(function (p) { return visible(p); });
+if (!vis.length) return null;
+var counts = {};
+pages.forEach(function (p) { Array.prototype.slice.call(p.classList).forEach(function (c) { if (c.indexOf('gl-') !== 0) counts[c] = (counts[c] || 0) + 1; }); });
+for (var c in counts) {
+  if (counts[c] === 1) { try { if ($$('.page.' + c).some(function (e) { return visible(e); })) return c; } catch (e) {} }
+}
+return null;
+}
 function showMine() {
 allPanels().forEach(function (p) { if (p !== myPanel) p.style.display = 'none'; });
 myPanel.style.display = 'flex';
@@ -496,6 +534,7 @@ var ac = detectActiveClass();
 Object.keys(tabButtons).forEach(function (l) { if (tabButtons[l] && ac) tabButtons[l].classList.remove(ac); });
 if (ac) myBtn.classList.add(ac);
 myBtn.classList.add('gl-tab-active');
+var pc = detectPageActiveClass(); if (pc) myPanel.classList.add(pc);
 renderConsulta();
 window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -504,6 +543,7 @@ if (!myPanel) return;
 myPanel.style.display = 'none';
 myBtn.classList.remove('gl-tab-active');
 var ac = detectActiveClass(); if (ac) myBtn.classList.remove(ac);
+var pc = detectPageActiveClass(); if (pc) myPanel.classList.remove(pc);
 }
 function injectEcoCards() {
 Object.keys(LINKS).forEach(function (label) {
@@ -625,8 +665,8 @@ if (!myPanel || !getSession()) return;
 var s = getSession();
 var enc = $('#gl-enc-state', myPanel), info = $('#gl-enc-info', myPanel);
 if (enc) {
-  if (s.demo) { enc.textContent = 'demo - sin cifrar'; enc.style.borderColor = 'var(--high)'; }
-  else { enc.textContent = 'AES-256-GCM activo'; enc.style.borderColor = 'var(--brand)'; }
+  if (s.demo) { enc.textContent = 'demo - sin cifrar'; enc.style.borderColor = 'var(--high,#f59e0b)'; }
+  else { enc.textContent = 'AES-256-GCM activo'; enc.style.borderColor = 'var(--brand,#0d9488)'; }
 }
 if (info) {
   info.innerHTML = s.demo
@@ -714,7 +754,7 @@ function renderPautas() {
 var s = getSession(); if (!s) return;
 var mode = $('#gl-pautas-mode', myPanel), edit = $('#gl-pautas-edit', myPanel);
 mode.textContent = isPro(s) ? 'modo profesional' : 'solo lectura';
-mode.style.borderColor = isPro(s) ? 'var(--brand)' : 'var(--line)';
+mode.style.borderColor = isPro(s) ? 'var(--brand,#0d9488)' : 'var(--line,#e2e8f0)';
 edit.style.display = isPro(s) ? 'block' : 'none';
 var list = $('#gl-pautas-list', myPanel);
 var ps = cData().pautas;
@@ -885,6 +925,7 @@ document.head.appendChild(st);
  8) ARRANQUE
  ========================================================= */
 function boot() {
+console.info('[GlucoLuz·Consulta] cargando modulo', VER);
 injectCSS();
 installShim();
 var s = getSession();
@@ -919,6 +960,7 @@ version: VER,
 locked: function () { return !S.mirror; },
 isDemo: function () { return S.demo; },
 injected: function () { return injected; },
+inject: function () { injected = false; injectTries = 0; return doInject(); },
 lock: lockNow,
 diag: diagTabs,
 vaultKeys: function () { return vkeys(); }
