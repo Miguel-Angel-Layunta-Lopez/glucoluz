@@ -4,7 +4,7 @@
    Estrategia: app shell precacheado + network-first en navegación
    ========================================================= */
 
-const VERSION = 'v1.6.3';
+const VERSION = 'v1.6.4';
 const CACHE = 'glucoluz-' + VERSION;
 
 const APP_SHELL = [
