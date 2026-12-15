@@ -1,351 +1,302 @@
-# 💧 GlucoLuz
+# GlucoLuz
 
-**Aplicación web progresiva (PWA) de apoyo a la diabetes tipo 1 y tipo 2**
+**Aplicacion web progresiva (PWA) de apoyo a la diabetes tipo 1 y tipo 2**
 
-Conteo de hidratos, calculador de bolo, panel metabólico, informes AGP y educación terapéutica, todo en una sola app que funciona sin conexión y guarda tus datos únicamente en tu dispositivo.
+Conteo de hidratos, calculador de bolo, panel metabolico, informes AGP, comunicacion
+con el equipo sanitario y educacion terapeutica, todo en una sola app que funciona sin
+conexion y guarda tus datos unicamente en tu dispositivo, ahora **cifrados por perfil de
+usuario**.
 
-[![Versión](https://img.shields.io/badge/versión-1.5.0-0d9488)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/versi%C3%B3n-1.6.1-0d9488)](CHANGELOG.md)
 [![Licencia](https://img.shields.io/badge/licencia-MIT-blue)](LICENSE)
 [![PWA](https://img.shields.io/badge/PWA-instalable-5A0FC8)](manifest.json)
-[![Sin dependencias](https://img.shields.io/badge/dependencias-0-success)](#-tecnología)
+[![Sin dependencias](https://img.shields.io/badge/dependencias-0-success)](#tecnologia)
 
-> ⚠️ **Aviso importante.** GlucoLuz es una herramienta de apoyo educativo. **No diagnostica, no prescribe y no sustituye el criterio de tu equipo sanitario.** Las funciones de cálculo de dosis deben validarse con tu médico o educador en diabetes antes de usarlas.
-
----
-
-## 📑 Índice
-
-- [Qué es GlucoLuz](#-qué-es-glucoluz)
-- [Características](#-características)
-- [Capturas](#-capturas)
-- [Instalación y uso](#-instalación-y-uso)
-- [Despliegue en GitHub Pages](#-despliegue-en-github-pages)
-- [Estructura del proyecto](#-estructura-del-proyecto)
-- [Tecnología](#-tecnología)
-- [Fuentes de datos y referencias científicas](#-fuentes-de-datos-y-referencias-científicas)
-- [Privacidad y RGPD](#-privacidad-y-rgpd)
-- [Marco regulatorio](#�?marco-regulatorio)
-- [Hoja de ruta](#�?hoja-de-ruta)
-- [Historial de cambios](#-historial-de-cambios)
-- [Autor](#-autor)
-- [Licencia](#-licencia)
+> **Aviso importante.** GlucoLuz es una herramienta de apoyo educativo. **No diagnostica,
+> no prescribe y no sustituye el criterio de tu equipo sanitario.** Las funciones de
+> calculo de dosis deben validarse con tu medico o educador en diabetes antes de usarlas.
+> El modulo "Consulta" y la capa de acceso por perfiles estan **pendientes de validacion
+> sanitaria** (ver [Marco regulatorio](#marco-regulatorio)).
 
 ---
 
-## 💡 Qué es GlucoLuz
+## Indice
 
-GlucoLuz nace de una idea sencilla: que una persona con diabetes tenga en el bolsillo una herramienta **clara, rigurosa y sin ruido** para el día a día.
+- [Que es GlucoLuz](#que-es-glucoluz)
+- [Novedades de la 1.6](#novedades-de-la-16)
+- [Acceso por perfiles y cifrado](#acceso-por-perfiles-y-cifrado)
+- [Caracteristicas](#caracteristicas)
+- [Ecosistema Re-Late](#ecosistema-re-late)
+- [Instalacion y uso](#instalacion-y-uso)
+- [Despliegue en GitHub Pages](#despliegue-en-github-pages)
+- [Estructura del proyecto](#estructura-del-proyecto)
+- [Tecnologia](#tecnologia)
+- [Fuentes de datos y referencias](#fuentes-de-datos-y-referencias)
+- [Privacidad y RGPD](#privacidad-y-rgpd)
+- [Marco regulatorio](#marco-regulatorio)
+- [Hoja de ruta](#hoja-de-ruta)
+- [Historial de cambios](#historial-de-cambios)
+- [Autor](#autor)
+- [Licencia](#licencia)
+
+---
+
+## Que es GlucoLuz
+
+GlucoLuz nace de una idea sencilla: que una persona con diabetes tenga en el bolsillo una
+herramienta **clara, rigurosa y sin ruido** para el dia a dia, y que su equipo sanitario
+disponga de un puente de comunicacion trazable con ella.
 
 La app se adapta al tipo de diabetes desde el primer arranque:
 
 | | **Diabetes tipo 1** | **Diabetes tipo 2** |
 |---|---|---|
-| **Enfoque** | Insulina intensiva, conteo preciso | Hábitos, medicación y seguimiento |
-| **Módulos** | Calculador de bolo, IOB, MCG, modo cuidador | Raciones visuales, recordatorios, panel metabólico |
-| **Interfaz** | Completa, con todos los parámetros | Simplificada, sin cálculo de dosis |
+| **Enfoque** | Insulina intensiva, conteo preciso | Habitos, medicacion y seguimiento |
+| **Modulos** | Calculador de bolo, IOB, MCG, modo cuidador | Raciones visuales, recordatorios, panel metabolico |
+| **Interfaz** | Completa, con todos los parametros | Simplificada, sin calculo de dosis |
 
-No hay servidores, no hay cuentas, no hay publicidad. **Tus datos no salen de tu dispositivo.**
-
----
-
-## �?Características
-
-### 🍽�?Alimentación y conteo de hidratos
-- Base local de **más de 160 alimentos** con hidratos, índice glucémico (IG) y ración habitual, adaptada a productos de consumo habitual en España.
-- Buscador con filtros por categoría y **cálculo automático de hidratos, carga glucémica e IG medio** de la comida.
-- **Escáner real de códigos de barras** con la cámara: lee el EAN del producto y consulta **Open Food Facts** para obtener hidratos, azúcares, grasas, sal, fibra, Nutri-Score y grupo NOVA.
-- Los productos escaneados se guardan en la categoría **«Mis alimentos»**.
-- **Comidas frecuentes**: guarda una combinación de alimentos y recárgala con un toque.
-
-### 💉 Cálculo de insulina (DT1)
-- Calculador de bolo con **ratio insulina/hidratos por franja horaria**, factor de sensibilidad, glucemia objetivo e **insulina activa (IOB)**.
-- **Bloqueado por defecto** hasta que el usuario confirma que ha validado los parámetros con su equipo sanitario.
-- Advertencias automáticas ante hipoglucemia y ante dosis elevadas.
-
-### 📊 Monitorización y análisis
-- **Tiempo en rango (TIR)**, GMI, coeficiente de variación y desglose por rangos.
-- **Gráfica AGP** (Perfil Ambulatorio de Glucosa) con percentiles 5�?5, 25�?5 y mediana.
-- Gráfica de las **últimas 24 horas** con marcadores de eventos.
-- **Informe PDF** listo para llevar a consulta, con datos del paciente, métricas y AGP.
-
-### 🩺 Panel metabólico (pestaña Salud)
-- **Semáforo de control**: glucemia media, GMI, TIR, peso, perímetro abdominal, tensión arterial y actividad física, con objetivos personalizables.
-- **IMC** con clasificación y barra de progreso.
-- Gráficas de **evolución del peso** y de **tensión arterial** a 90 días.
-- **Glucemia media por momento del día** (ayunas, preprandial, postprandial, aleatoria).
-- **Cribado de complicaciones**: fondo de ojo, microalbuminuria, exploración del pie y perfil lipídico, con recordatorio anual.
-- **Adherencia a la medicación** de los últimos 7 días.
-- Infografía del **plato saludable**.
-
-### 📚 Educación y fuentes oficiales (pestaña Consejos)
-- **8 píldoras educativas**: método del plato, índice y carga glucémica, hipoglucemias, hiperglucemias y cetonas, ejercicio, días de enfermedad, cuidado de los pies e interpretación de analíticas.
-- **Semáforo del etiquetado nutricional** con los umbrales del Reglamento (UE) 1924/2006 y los límites diarios de la OMS.
-- Guía **«Cómo leer una etiqueta en 6 pasos»**, con los 18 alias del azúcar y las afirmaciones engañosas más habituales.
-- **Semáforo de edulcorantes** en tres grupos (preferente, moderación, no recomendados) con IDA, número E y matices de evidencia.
-- **Directorio de más de 20 enlaces** a organismos oficiales y sociedades científicas: FEDE, Fundación para la Diabetes, SED, SEEN, Ministerio de Sanidad, AESAN, IDF, ADA, EASD, OMS, NICE, ISPAD, BEDCA, Open Food Facts�?
-
-### 🔔 Otros módulos
-- Registro de **glucosa, comidas, eventos** (ejercicio, estrés, enfermedad, ciclo, cetonas, alcohol) y **medidas corporales**.
-- **Recordatorios de medicación** con registro de tomas y cálculo de adherencia.
-- **Modo cuidador** con alertas simuladas de hipoglucemia.
-- **Racha de días registrando** para mantener la constancia.
-- Tema **claro y oscuro**, diseño responsive y accesibilidad cuidada.
-
-### 🔒 Privacidad por diseño
-- **100 % local**: los datos se guardan en `localStorage`, nunca en un servidor.
-- **Sin cuentas, sin cookies, sin analítica, sin publicidad.**
-- **Exportación e importación** de copia de seguridad en JSON.
-- Borrado completo de datos con un solo botón.
+No hay servidores, no hay cuentas remotas, no hay publicidad. **Tus datos no salen de tu
+dispositivo** y, desde la version 1.6, quedan **cifrados segun quien inicie sesion**.
 
 ---
 
-## 📸 Capturas
+## Novedades de la 1.6
 
-> Añade aquí tus capturas. Crea una carpeta `screenshots/` y enlaza las imágenes:
-
-```markdown
-| Inicio | Comidas | Salud | Consejos |
-|---|---|---|---|
-| ![Inicio](screenshots/01-inicio.png) | ![Comidas](screenshots/02-comidas.png) | ![Salud](screenshots/03-salud.png) | ![Consejos](screenshots/04-consejos.png) |
-```
-
----
-
-## 🚀 Instalación y uso
-
-### Opción 1: usarla directamente
-
-1. Abre la app en tu móvil.
-2. En Chrome/Edge (Android): menú **�?�?Instalar aplicación**.
-3. En Safari (iOS): **Compartir �?Añadir a pantalla de inicio**.
-
-La app se instalará como una aplicación nativa y funcionará sin conexión.
-
-### Opción 2: ejecutarla en local
-
-Necesitas un servidor local porque el service worker y la cámara requieren `localhost` o HTTPS.
-
-```bash
-# Clona el repositorio
-git clone https://github.com/mlayunta.github.io/glucoluz.git
-cd glucoluz
-
-# Opción A: con Python (ya instalado en macOS y Linux)
-python3 -m http.server 5173
-
-# Opción B: con Node.js
-npx serve -l 5173
-
-# Opción C: con PHP
-php -S localhost:5173
-```
-
-Abre **http://localhost:5173** en el navegador.
-
-> ⚠️ **No abras `index.html` con doble clic** (`file://`): el service worker no se registrará y la cámara no funcionará.
+1. **Pantalla de acceso con roles**: paciente, facultativo, enfermeria y administracion.
+   Cada usuario tiene su propia **boveda de datos cifrada** en el dispositivo.
+2. **Modo demo**: entra sin contrasena para evaluar el funcionamiento de la app sin tocar
+   los datos reales (caja de pruebas aislada).
+3. **Pestana "Consulta"**: equipo sanitario, mensajes e informes por correo o WhatsApp,
+   pautas por rol, videovisita mediante la plataforma del centro y registro local de
+   intercambios.
+4. **Enlaces al ecosistema Re-Late** integrados en Comidas, Salud y Consejos.
+5. **Despliegue sin Jekyll** (`.nojekyll`): la PWA se sirve tal cual, mas rapida y sin
+   fallos de codificacion.
 
 ---
 
-## 🌐 Despliegue en GitHub Pages
+## Acceso por perfiles y cifrado
 
-### Paso 1: crear el repositorio
+- **Cifrado en reposo**: los datos de cada perfil se guardan como un unico bloque cifrado
+  con AES-256-GCM. La clave se deriva de la contrasena con PBKDF2-SHA256 (150.000
+  iteraciones y sal aleatoria por cuenta). La contrasena **nunca** se almacena.
+- **Sesion viva**: mientras la pestana esta abierta, los datos en claro residen en
+  `sessionStorage` y desaparecen al cerrarla. Al reabrir, se pide la contrasena de nuevo.
+- **Auto-bloqueo** tras 15 minutos de inactividad.
+- **Migracion**: la primera cuenta creada absorbe automaticamente los datos anteriores
+  (hasta entonces en claro) a su boveda cifrada.
+- **Separacion real**: un perfil medico no ve las glucemias del perfil paciente, y cada
+  perfil gestiona su propio equipo de contacto, pautas y registro de mensajes.
 
-```bash
-git init
-git add .
-git commit -m "feat: GlucoLuz v1.3.0"
-git branch -M main
-git remote add origin https://github.com/mlayunta.github.io/glucoluz.git
-git push -u origin main
-```
+### Limitaciones declaradas (transparencia)
 
-### Paso 2: activar GitHub Pages
-
-1. Ve a tu repositorio �?**Settings** �?**Pages**.
-2. En *Source*, selecciona **Deploy from a branch**.
-3. Branch: **`main`** · Folder: **`/ (root)`**.
-4. Pulsa **Save**.
-
-En 1-2 minutos tendrás la app en:
-
-```
-https://mlayunta.github.io/glucoluz/
-```
-
-### Paso 3: verificar
-
-- El **icono de instalar** debe aparecer en la barra de direcciones.
-- Abre **F12 �?Application**:
-  - *Manifest*: debe mostrar «GlucoLuz · Diabetes» sin errores.
-  - *Service Workers*: debe aparecer `sw.js` como *activated and is running*.
-- Prueba el escáner: requiere HTTPS, que GitHub Pages ya proporciona.
-
-> 💡 El archivo `.nojekyll` ya está incluido para que GitHub Pages no procese los archivos con Jekyll.
+- La contrasena olvidada **no tiene recuperacion**: sin respaldo exportado, los datos de
+  ese perfil se pierden.
+- Es una capa de confidencialidad **a nivel de dispositivo**: protege el almacenamiento
+  local, no la red (que no existe) ni un navegador comprometido.
+- No sustituye una autenticacion certificada ni un sistema de informacion clinica. Para
+  uso asistencial real se requiere backend validado, identidad federada y cumplimiento
+  MDR/RGPD (ver [Marco regulatorio](#marco-regulatorio)).
 
 ---
 
-## 📁 Estructura del proyecto
+## Caracteristicas
+
+### Alimentacion y conteo de hidratos
+- Base local de **mas de 160 alimentos** con hidratos, indice glucemico (IG) y racion
+  habitual, adaptada a productos de consumo habitual en Espana.
+- Buscador con filtros por categoria y **calculo automatico de hidratos, carga glucemica
+  e IG medio** de la comida.
+- **Escaner real de codigos de barras** con la camara: lee el EAN del producto y consulta
+  **Open Food Facts** para obtener hidratos, azucares, grasas, sal, fibra, Nutri-Score y
+  grupo NOVA.
+- Los productos escaneados se guardan en la categoria **"Mis alimentos"**.
+- **Comidas frecuentes**: guarda una combinacion de alimentos y recargala con un toque.
+
+### Calculo de insulina (DT1)
+- Calculador de bolo con **ratio insulina/hidratos por franja horaria**, factor de
+  sensibilidad, glucemia objetivo e **insulina activa (IOB)**.
+- **Bloqueado por defecto** hasta que el usuario confirma que ha validado los parametros
+  con su equipo sanitario.
+- Advertencias automaticas ante hipoglucemia y ante dosis elevadas.
+
+### Monitorizacion y analisis
+- **Tiempo en rango (TIR)**, GMI, coeficiente de variacion y desglose por rangos.
+- **Grafica AGP** (Perfil Ambulatorio de Glucosa) con percentiles 5, 25, 50, 75 y 95.
+- Grafica de las **ultimas 24 horas** con marcadores de eventos.
+- **Informe PDF** listo para llevar a consulta, con datos del paciente, metricas y AGP.
+
+### Panel metabolico (pestana Salud)
+- **Semaforo de control**: glucemia media, GMI, TIR, peso, perimetro abdominal, tension
+  arterial y actividad fisica, con objetivos personalizables.
+- **IMC** con clasificacion y barra de progreso.
+- Graficas de **evolucion del peso** y de **tension arterial** a 90 dias.
+- **Glucemia media por momento del dia** (ayunas, preprandial, postprandial, aleatoria).
+- **Cribado de complicaciones**: fondo de ojo, microalbuminuria, exploracion del pie y
+  perfil lipidico, con recordatorio anual.
+- **Adherencia a la medicacion** de los ultimos 7 dias.
+- Infografia del **plato saludable**.
+
+### Educacion y fuentes oficiales (pestana Consejos)
+- **8 pilldoras educativas**: metodo del plato, indice y carga glucemica,
+  hipoglucemias, hiperglucemias y cetonas, ejercicio, dias de enfermedad, cuidado de los
+  pies y etiquetado nutricional (semaforo UE 1924/2006).
+- Enlaces a fuentes verificadas y al ecosistema Re-Late.
+
+### Consulta (pestana nueva, pendiente de validacion)
+- **Tu equipo**: directorio local de facultativo, enfermeria y administracion.
+- **Mensaje o informe**: redaccion con plantillas (revision de pautas, envio de informe,
+  hipoglucemias, solicitud de cita) y envio por el gestor propio del usuario
+  (correo electronico o WhatsApp). GlucoLuz no intermedia el envio.
+- **Pautas del equipo**: el profesional redacta y marca como enviada; el paciente la
+  consulta en modo lectura (en el mismo dispositivo; el intercambio entre dispositivos
+  se realiza a traves del canal elegido).
+- **Videovisita**: acceso al enlace de la plataforma que indique el centro.
+- **Registro de intercambios**: trazabilidad local de que se envio, a quien y cuando.
+- Avisos permanentes de que el canal debe contar con el consentimiento del centro y de
+  que la funcion esta pendiente de validacion sanitaria.
+
+---
+
+## Ecosistema Re-Late
+
+Aplicaciones complementarias del mismo autor, todas locales, gratuitas e instalables:
+
+| App | Para que sirve | Enlace |
+|---|---|---|
+| Nutricion Saludable | Registro de comidas, recetario cardiosaludable y seguimiento de tension, pulso y peso | https://miguel-angel-layunta-lopez.github.io/re-late-nutricion/ |
+| Aprende a comprar sano | Escaner de etiquetas y diagnostico de la cesta segun perfil (diabetes, celiaquia, cardiopatia) | https://miguel-angel-layunta-lopez.github.io/re-late-compra/ |
+| Riesgo Cardiovascular | Calculadora de riesgo cardiovascular | https://miguel-angel-layunta-lopez.github.io/re-late/ |
+| Ejercicio Saludable | Sesiones de ejercicio, zonas de frecuencia cardiaca y consejos cardiovasculares | https://miguel-angel-layunta-lopez.github.io/re-late-ejercicio/ |
+
+GlucoLuz enlaza a estas apps desde sus pestanas (Comidas, Salud y Consejos) con la misma
+advertencia: **pendientes de validacion clinica**.
+
+---
+
+## Instalacion y uso
+
+1. Abre https://miguel-angel-layunta-lopez.github.io/glucoluz/ en Chrome, Edge o Safari.
+2. Crea la cuenta del dispositivo (nombre, usuario, contrasena y rol). Se recomienda
+   respaldar los datos con la exportacion de la app antes de probar funciones nuevas.
+3. Instala la PWA: menu del navegador -> "Instalar aplicacion" / "Anadir a pantalla de
+   inicio". Funciona despues sin conexion.
+4. Para evaluar la app sin crear cuentas, usa el boton **Modo demo** de la pantalla de
+   acceso.
+
+> **Atencion**: la contrasena no se puede recuperar. Guardala en un gestor de contrasenas.
+
+---
+
+## Despliegue en GitHub Pages
+
+- La publicacion usa el despliegue clasico desde la rama `main`.
+- El archivo **`.nojekyll`** (vacio, en la raiz) desactiva el procesado Jekyll: la PWA se
+  sirve tal cual. Esto evita errores de codificacion al renderizar los `.md` y acorta el
+  build.
+- Tras cada push a `main`, la pestana **Actions** ("pages build and deployment") debe
+  terminar en verde; si falla, el sitio publicado NO se actualiza.
+- El service worker (`sw.js`) se actualiza subiendo su constante `VERSION` en cada
+  release.
+
+---
+
+## Estructura del proyecto
 
 ```
 glucoluz/
-├── index.html              # Aplicación completa (HTML + CSS + JS en un solo archivo)
-├── manifest.json           # Manifiesto de la PWA (nombre, iconos, atajos)
-├── sw.js                   # Service worker (caché offline y actualizaciones)
-├── icons/
-�?  ├── icon.svg            # Icono vectorial maestro
-�?  ├── icon-192.png        # Icono PWA 192×192
-�?  ├── icon-512.png        # Icono PWA 512×512
-�?  ├── icon-maskable-512.png
-�?  ├── apple-touch-icon.png
-�?  └── favicon-32.png
-├── tools/
-�?  └── generate-icons.sh   # Script para regenerar los PNG desde el SVG
-├── .github/
-�?  └── workflows/
-�?      └── deploy.yml      # Despliegue automático en GitHub Pages
-├── screenshots/            # Capturas para el README
-├── README.md
-├── CHANGELOG.md
-├── LICENSE
-├── PRIVACY.md
-├── DISCLAIMER.md
-├── package.json
-├── .gitignore
-└── .nojekyll
+|- index.html                  App completa (HTML + CSS + JS en un unico archivo)
+|- consulta.js                 Modulo v1.6: acceso por roles, boveda cifrada,
+|                              pestana Consulta y enlaces Re-Late
+|- manifest.json               Manifiesto PWA
+|- sw.js                       Service worker (precache del shell + network-first)
+|- .nojekyll                   Desactiva Jekyll en Pages
+|- package.json                Metadatos y version
+|- CHANGELOG.md                Historial de cambios
+|- PRIVACY.md                  Politica de privacidad
+|- DISCLAIMER.md               Aviso legal y exencion de responsabilidad
+|- LICENSE                     Licencia MIT
+|- .github/workflows/          (opcional) pipeline de despliegue
+|- icons/                      Iconos de la app
 ```
 
 ---
 
-## 🛠�?Tecnología
+## Tecnologia
 
-| Aspecto | Detalle |
-|---|---|
-| **Arquitectura** | Un único archivo `index.html` con CSS y JavaScript embebidos |
-| **Dependencias** | **Cero** en el núcleo. ZXing se carga desde CDN solo si el navegador no soporta `BarcodeDetector` |
-| **Almacenamiento** | `localStorage` (todo local, sin backend) |
-| **Gráficas** | SVG generado a mano (sin librerías) |
-| **Escáner** | `BarcodeDetector` nativo + ZXing 0.21.3 como respaldo |
-| **PWA** | Service worker con caché *stale-while-revalidate* y manifiesto con atajos |
-| **Compatibilidad** | Chrome, Edge, Safari, Firefox (móvil y escritorio) |
-
-**¿Por qué un solo archivo?** Para que sea trivial de desplegar, auditar y modificar. No hay proceso de compilación, ni `node_modules`, ni dependencias que puedan romperse.
+- HTML, CSS y JavaScript puros. **Sin frameworks ni dependencias de compilacion.**
+- `consulta.js` se auto-inyecta en la app: anade la capa de acceso, la boveda cifrada y
+  la pestana Consulta sin modificar el codigo interno de `index.html`.
+- Cifrado con la Web Crypto API nativa (PBKDF2-SHA256 + AES-256-GCM).
+- Open Food Facts (API publica) y ZXing desde CDN como respaldo del escaner.
+- PWA instalable con service worker de estrategia app-shell.
 
 ---
 
-## 📚 Fuentes de datos y referencias científicas
+## Fuentes de datos y referencias
 
-### Composición de alimentos e índice glucémico
-- **BEDCA** �?Base de Datos Española de Composición de Alimentos. [bedca.net](https://www.bedca.net)
-- **Open Food Facts** �?base colaborativa de productos envasados. [world.openfoodfacts.org](https://world.openfoodfacts.org)
-- Valores de índice glucémico basados en las tablas internacionales de referencia (Atkinson et al., *Diabetes Care*).
-
-### Umbrales de etiquetado
-- **Reglamento (UE) 1924/2006** sobre declaraciones nutricionales y de propiedades saludables.
-- **Reglamento (UE) 1169/2011** sobre información alimentaria al consumidor.
-- **Nutri-Score** �?sistema de etiquetado frontal adoptado voluntariamente en España por AESAN.
-
-### Recomendaciones clínicas
-- **OMS** �?directrices sobre azúcares libres, sal y edulcorantes no azucarados (2023).
-- **ADA** �?*Standards of Care in Diabetes*.
-- **EASD** �?guías de manejo de la diabetes.
-- **NICE** �?guías NG17 (diabetes tipo 1) y NG28 (diabetes tipo 2).
-- **ISPAD** �?guías pediátricas de diabetes tipo 1.
-- **EFSA y JECFA** �?evaluaciones de seguridad de aditivos y edulcorantes.
-- **IARC** �?clasificación de carcinogenicidad (monografías, 2023).
-
-### Métricas
-- **TIR, GMI y CV** según el *International Consensus on Time in Range* (Battelino et al., *Diabetes Care*, 2019).
-
-> Los valores incluidos en la app son **orientativos y educativos**. No sustituyen el etiquetado oficial del producto ni las indicaciones de tu equipo sanitario.
+- Base de alimentos adaptada de tablas de composicion de alimentos de uso habitual en
+  Espana (BEDCA) y fichas de Open Food Facts.
+- Metricas de control (TIR, GMI, IC) segun las recomendaciones internacionales de
+  monitorizacion continua (consenso ATTD / ADA).
+- Semaforo de etiquetado segun el Reglamento (UE) 1924/2006 (alegaciones nutricionales)
+  y el Reglamento (UE) 1169/2011 (informacion alimentaria).
+- Avisos de producto sanitario conforme al Reglamento (UE) 2017/745 (MDR).
 
 ---
 
-## 🔐 Privacidad y RGPD
+## Privacidad y RGPD
 
-GlucoLuz está diseñada bajo el principio de **minimización de datos**:
+Resumen (detalle completo en [PRIVACY.md](PRIVACY.md)):
 
-- �?Todos los datos se almacenan **exclusivamente en el dispositivo** del usuario (`localStorage`).
-- �?**No hay servidor, ni base de datos remota, ni cuentas de usuario.**
-- �?**No se recopilan datos personales, ni identificadores, ni telemetría.**
-- �?**No hay cookies de seguimiento ni publicidad.**
-- �?El usuario puede **exportar** y **borrar** todos sus datos en cualquier momento.
-
-**Única conexión externa:** al usar el escáner, se envía el **número de código de barras** a la API pública de Open Food Facts. No se envía ningún dato personal ni de salud. Consulta su política en [world.openfoodfacts.org/privacy](https://world.openfoodfacts.org/privacy).
-
-📄 Ver [PRIVACY.md](PRIVACY.md) para el detalle completo.
-
----
-
-## ⚖️ Marco regulatorio
-
-Este proyecto se publica como **herramienta de apoyo educativo y de código abierto**.
-
-- Las funciones de **cálculo de dosis de insulina** se ofrecen como ayuda y **requieren validación por el equipo sanitario**.
-- Para su **comercialización como producto sanitario**, la aplicación debería someterse al **Reglamento (UE) 2017/745 (MDR)** y obtener el marcado CE correspondiente.
-- El **informe AGP** es un documento de apoyo a la consulta clínica, no un informe médico oficial.
-- Los **enlaces externos** se ofrecen como recurso informativo y no implican relación con sus titulares.
-
-📄 Ver [DISCLAIMER.md](DISCLAIMER.md) para el detalle completo.
+- Sin servidores propios, sin cuentas remotas, sin analitica, sin cookies de seguimiento.
+- Desde la v1.6, los datos de cada perfil permanecen **cifrados en el almacenamiento
+  local** del navegador; la clave deriva de la contrasena del usuario y no se persiste.
+- El modulo Consulta no transmite datos por si mismo: el envio lo realiza la aplicacion
+  elegida por el usuario (correo o WhatsApp), cuyos responsables del tratamiento son los
+  proveedores correspondientes. Se recomienda el canal indicado por el centro.
+- El usuario es el unico controlador de su informacion y puede eliminarla por completo
+  (incluida la boveda: "Eliminar usuario" o borrando los datos del navegador).
 
 ---
 
-## 🗺�?Hoja de ruta
+## Marco regulatorio
 
-- [x] Base de datos local de alimentos con IG y carga glucémica
-- [x] Calculador de bolo con IOB y bloqueo de seguridad
-- [x] TIR, GMI, gráficas AGP e informe PDF
-- [x] Panel metabólico para diabetes tipo 2
-- [x] Directorio de fuentes oficiales y educación terapéutica
-- [x] Semáforo de etiquetado nutricional y de edulcorantes
-- [x] Escáner real de códigos de barras con Open Food Facts
-- [ ] Integración real con FreeStyle Libre (API LibreLinkUp)
-- [ ] Integración con Dexcom Share
-- [ ] Sincronización con bombas de insulina
-- [ ] Notificaciones push de recordatorios de medicación
-- [ ] Modo multiusuario y perfiles familiares
-- [ ] Internacionalización (inglés, catalán, gallego, euskera)
-- [ ] Evaluación MDR y marcado CE
+- GlucoLuz se distribuye como **software de apoyo de codigo abierto**, no como producto
+  sanitario (ver [DISCLAIMER.md](DISCLAIMER.md)).
+- El modulo de comunicacion con profesionales y la gestion de pautas estan **preparados
+  pero pendientes de validacion**: antes de su uso asistencial exigen, como minimo,
+  evaluacion clinica formal, protocolizacion de la telescripcion, verificacion de
+  canales de comunicacion conformes con el RGPD y analisis de inclusion bajo el
+  MDR 2017/745 (marcado CE si procede).
+- Los avisos de estas limitaciones son visibles dentro de la propia aplicacion.
 
 ---
 
-## 📝 Historial de cambios
+## Hoja de ruta
 
-Consulta [CHANGELOG.md](CHANGELOG.md) para el detalle de cada versión.
-
----
-
-## 👤 Autor
-
-**Miguel Ángel Layunta López**
-
-Proyecto diseñado y desarrollado íntegramente por el autor.
+- [x] v1.5: escaner de codigos de barras + Open Food Facts
+- [x] v1.6: acceso por roles, boveda cifrada por perfil, pestana Consulta, ecosistema
+- [ ] Validacion clinica del modulo Consulta con equipo sanitario
+- [ ] Exportacion/importacion cifrada de boveda (copia de seguridad portable)
+- [ ] Firma de pautas y acuse de recibo local
+- [ ] Sonda de integracion con bombas/MCG (estandar)
+- [ ] Auditoria de cumplimiento (MDR/RGPD) previa a cualquier uso profesional real
 
 ---
 
-## 📄 Licencia
+## Historial de cambios
 
-Este proyecto se distribuye bajo la **Licencia MIT**. Consulta [LICENSE](LICENSE) para más detalles.
-
-Los datos de **Open Food Facts** se distribuyen bajo la **Open Database License (ODbL)** y se atribuyen en la propia aplicación.
+Ver [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
-## 🤝 Contribuciones
+## Autor
 
-Las contribuciones son bienvenidas, especialmente en estos ámbitos:
-
-- 🩺 **Revisión clínica** por profesionales de endocrinología, enfermería o nutrición.
-- 🍎 **Ampliación de la base de alimentos** con datos contrastados.
-- 🌍 **Traducciones** a otras lenguas.
-- �?**Accesibilidad** y usabilidad.
-- 🐛 **Reporte de errores** mediante *issues*.
-
-Antes de enviar una *pull request*, abre un *issue* para comentar el cambio.
+**Miguel Angel Layunta Lopez**
 
 ---
 
-<p align="center">
-  <b>💧 GlucoLuz</b><br>
-  <i>Tu diabetes, con luz propia.</i><br><br>
-  Hecho con 💧 por <b>Miguel Ángel Layunta López</b>
-</p>
+## Licencia
+
+MIT - ver [LICENSE](LICENSE).
