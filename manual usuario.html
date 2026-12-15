@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mobile-web-app-capable" content="yes">
+<title>GlucoLuz · Manual de Usuario · v1.6.6</title>
+<style>
+:root{--brand:#0d9488;--brand2:#0f766e;--ink:#0b1220;--muted:#64748b;--line:#e2e8f0;--bg:#f4f7fa;--card:#fff;--high:#f59e0b;--low:#dc2626;--ok:#16a34a;--info:#6366f1}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;font-size:15px}
+.wrap{max-width:860px;margin:0 auto;padding:22px 18px 60px}
+.cover{background:linear-gradient(140deg,#0f766e,#14b8a6);color:#fff;border-radius:22px;padding:30px 26px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.cover .txt{flex:1;min-width:240px}
+.cover h1{margin:0 0 4px;font-size:30px;letter-spacing:-.02em}
+.cover .sub{opacity:.92;font-size:14px;margin:0 0 10px}
+.cover .meta{font-size:12.5px;opacity:.85}
+.qrbox{background:#fff;border-radius:14px;padding:10px;text-align:center;min-width:150px}
+.qrbox svg{width:132px;height:132px;display:block;margin:0 auto}
+.qrbox p{margin:6px 0 0;font-size:10.5px;color:var(--muted)}
+h2{font-size:20px;margin:30px 0 10px;padding-bottom:6px;border-bottom:3px solid var(--brand);letter-spacing:-.01em}
+h3{font-size:16px;margin:18px 0 6px;color:var(--brand2)}
+p,li{margin:6px 0}
+ul,ol{padding-left:22px}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef7f5;font-weight:700}
+.box{border-radius:14px;padding:12px 14px;margin:12px 0;font-size:13.5px;border:1px solid}
+.warn{background:#fef6e7;border-color:var(--high)}
+.danger{background:#fdecec;border-color:var(--low)}
+.info{background:#eef0fd;border-color:var(--info)}
+.okbox{background:#eafaf0;border-color:var(--ok)}
+.badge{display:inline-block;border-radius:999px;font-size:11px;font-weight:800;padding:2px 9px;vertical-align:1px;white-space:nowrap}
+.b-ok{background:#eafaf0;color:var(--ok);border:1px solid var(--ok)}
+.b-pend{background:#fef6e7;color:#b45309;border:1px solid var(--high)}
+.b-no{background:#fdecec;color:var(--low);border:1px solid var(--low)}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;columns:2;column-gap:28px;font-size:13.5px}
+.toc a{color:var(--brand2);text-decoration:none}
+.toc ol{margin:0;padding-left:20px}
+code{background:#eef2f6;border-radius:5px;padding:1px 5px;font-size:12.5px}
+.kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 6px;background:#fff;font-size:12.5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+footer{margin-top:36px;padding-top:14px;border-top:2px solid var(--brand);font-size:12px;color:var(--muted)}
+a{color:var(--brand2)}
+@media (max-width:640px){.toc{columns:1}.grid2{grid-template-columns:1fr}}
+@media print{
+body{background:#fff;font-size:10.5pt}
+.wrap{max-width:100%;padding:0}
+.cover{border-radius:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.box,table,.qrbox{break-inside:avoid}
+h2,h3{break-after:avoid}
+p,li{orphans:2;widows:2}
+a{color:inherit;text-decoration:none}
+.toc{columns:2}
+}
+@page{size:A4;margin:13mm}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- PORTADA -->
+<div class="cover">
+<div class="txt">
+  <h1>GlucoLuz</h1>
+  <p class="sub">Manual de usuario · Versión 1.6.7 · Diciembre 2026</p>
+  <p class="sub">Aplicación de apoyo educativo para el autocontrol de la diabetes (DT1 y DT2).</p>
+  <p class="meta">Autor: Miguel Ángel Layunta López<br>
+  Web: https://miguel-angel-layunta-lopez.github.io/glucoluz/<br>
+  Aviso: herramienta educativa. NO es un producto sanitario validado ni sustituye la atención profesional.</p>
+</div>
+<div class="qrbox" id="qr"><p>Escanea para abrir la app</p></div>
+</div>
+
+<!-- ÍNDICE -->
+<h2 id="indice">Índice</h2>
+<div class="toc">
+<ol>
+<li><a href="#s1">Léeme primero: estado del proyecto</a></li>
+<li><a href="#s2">Qué es y qué no es GlucoLuz</a></li>
+<li><a href="#s3">Requisitos e instalación</a></li>
+<li><a href="#s4">Primer uso: acceso, roles y asistente</a></li>
+<li><a href="#s5">Interfaz y navegación</a></li>
+<li><a href="#s6">Inicio: panel de control</a></li>
+<li><a href="#s7">Registrar glucosa</a></li>
+<li><a href="#s8">Comidas e hidratos (+ ecosistema)</a></li>
+<li><a href="#s9">Escáner de códigos de barras</a></li>
+<li><a href="#s10">Insulina y calculadora de bolos</a></li>
+<li><a href="#s11">Registro y eventos</a></li>
+<li><a href="#s12">Informes y PDF (AGP)</a></li>
+<li><a href="#s13">Salud y panel metabólico (+ ecosistema)</a></li>
+<li><a href="#s14">Consejos educativos (+ ecosistema)</a></li>
+<li><a href="#s15">Consulta: tu equipo sanitario</a></li>
+<li><a href="#s16">Seguridad, privacidad y RGPD</a></li>
+<li><a href="#s17">Validación sanitaria: pendientes</a></li>
+<li><a href="#s18">Alarmas: cuándo consultar de urgencia</a></li>
+<li><a href="#s19">Preguntas frecuentes</a></li>
+<li><a href="#s20">Glosario</a></li>
+</ol>
+</div>
+
+<!-- 1 -->
+<h2 id="s1">1. Léeme primero: estado del proyecto</h2>
+<div class="box danger"><b>GlucoLuz es una herramienta de apoyo educativo.</b> No diagnostica, no prescribe, no ajusta tratamiento. Cualquier cambio de dosis, dieta o medicación debe lo decide TU equipo sanitario. Las funciones de las versiones 1.6.x (acceso por cuentas, cifrado local, pestaña Consulta y enlaces del ecosistema Re-Late) están <b>pendientes de validación sanitaria</b> conforme al Reglamento (UE) 2017/745 (MDR).</div>
+<table>
+<tr><th>Estado</th><th>Función</th></tr>
+<tr><td><span class="badge b-ok">Funcional</span></td><td>Registro de glucosa, comidas, insulina, eventos, medidas; métricas (TIR, GMI, CV); informe AGP/PDF; escáner; consejos; asistente inicial.</td></tr>
+<tr><td><span class="badge b-ok">Funcional</span></td><td>Acceso con usuario/contraseña y roles; bóveda cifrada por perfil; modo demo; auto-bloqueo.</td></tr>
+<tr><td><span class="badge b-ok">Funcional</span></td><td>Pestaña Consulta (contactos, mensajes, pautas, videovisita por enlace externo) y enlaces Re-Late en Comidas, Salud y Consejos.</td></tr>
+<tr><td><span class="badge b-pend">Pendiente de validación</span></td><td>Uso como producto sanitario (marcado CE), canal clínico seguro de mensajería, firma de pautas, sincronización entre dispositivos, autenticación certificada.</td></tr>
+<tr><td><span class="badge b-no">No existe</span></td><td>Servidores propios, cuentas en la nube, conexión a CGM/bombas, recuperación de contraseña.</td></tr>
+</table>
+
+<!-- 2 -->
+<h2 id="s2">2. Qué es y qué no es GlucoLuz</h2>
+<div class="grid2">
+<div class="box okbox"><b>Sí hace:</b><ul>
+<li>Calcular gramos de hidratos y carga glucémica.</li>
+<li>Registrar glucosa, insulina, comidas, medidas y eventos.</li>
+<li>Calcular TIR, glucosa media, GMI y variabilidad (CV).</li>
+<li>Generar informe AGP en PDF para tu consulta.</li>
+<li>Controlar salud metabólica (peso, tensión, perímetro, cribados).</li>
+<li>Formar en etiquetas, edulcorantes e hipó con la regla 15-15.</li>
+<li>Cifrar los datos por perfil en tu dispositivo.</li>
+</ul></div>
+<div class="box danger"><b>No hace:</b><ul>
+<li>Diagnosticar ni prescribir tratamiento.</li>
+<li>Conectarse a CGM ni a bombas de insulina.</li>
+<li>Enviar datos a servidores (no tiene).</li>
+<li>Sustituir a tu médico, enfermera o educador.</li>
+<li>Recuperar una contraseña olvidada.</li>
+<li>Garantizar un canal de comunicación clínico seguro (email/WhatsApp no lo son).</li>
+</ul></div>
+</div>
+
+<!-- 3 -->
+<h2 id="s3">3. Requisitos e instalación</h2>
+<ul>
+<li><b>Navegador:</b> Chrome, Edge, Firefox, Safari o Samsung Internet recientes.</li>
+<li><b>HTTPS:</b> imprescindible para instalar la app y usar la cámara (escáner) y el cifrado.</li>
+<li><b>Conectividad:</b> solo para la primera carga, el escáner y las apps enlazadas; el resto funciona <b>offline</b>.</li>
+<li><b>Datos:</b> se guardan únicamente en el navegador de tu dispositivo. Borrar los datos del navegador o cambiar de móvil los elimina: <b>exporta copias de seguridad a menudo</b> (Ajustes → Datos → Exportar, semanal).</li>
+</ul>
+<p><b>Instalar como app:</b> Android: menú (⋮) → «Instalar aplicación». iPhone/iPad (Safari): Compartir → «Añadir a pantalla de inicio». Con pulsación larga sobre el icono tienes accesos directos a Glucosa, Comidas e Informes.</p>
+
+<!-- 4 -->
+<h2 id="s4">4. Primer uso: acceso, roles y asistente</h2>
+<h3>4.1 Pantalla de acceso (novedad 1.6.x)</h3>
+<p>Al abrir GlucoLuz por primera vez en el dispositivo debes crear una <b>cuenta local</b>: nombre o alias, usuario, contraseña (mínimo 6 caracteres) y rol.</p>
+<table>
+<tr><th>Rol</th><th>Puede</th></tr>
+<tr><td><b>Paciente</b></td><td>Registrar y ver sus datos; ver (no editar) pautas; redactar y enviar mensajes a su equipo.</td></tr>
+<tr><td><b>Facultativo</b></td><td>Todo lo anterior + crear pautas para el perfil activo del dispositivo.</td></tr>
+<tr><td><b>Enfermería</b></td><td>Igual que facultativo (creación de pautas y educación).</td></tr>
+<tr><td><b>Administración</b></td><td>Gestionar perfiles del dispositivo; sin creación de pautas clínicas.</td></tr>
+<tr><td><b>Demo</b></td><td>Ensayo sin contraseña en caja aislada (ver 4.2).</td></tr>
+</table>
+<div class="box warn"><b>Lo que debes saber sobre la contraseña:</b> la contraseña <b>no se guarda en ningún sitio</b>: de ella se deriva la clave que cifra tus datos (AES-256-GCM, PBKDF2-SHA256 con 150.000 iteraciones). Si la olvidas, <b>no hay recuperación posible</b>: ni el autor ni nadie pueden descifrar la bóveda. Solo te salvarían copias JSON exportadas. La casilla «Recordar usuario» recuerda el nombre de usuario, nunca la contraseña.</div>
+<p><b>Bloqueo:</b> la sesión queda abierta mientras la pestaña esté viva; se bloquea al cerrar la pestaña, tras <b>15 minutos sin actividad</b>, o pulsando el <b>chip de usuario</b> (arriba) → «Bloquear». Cada cuenta del dispositivo tiene su bóveda: lo que registre un perfil no lo ven los demás perfiles.</p>
+<h3>4.2 Modo demo</h3>
+<p>Desde la pantalla de acceso, «Entrar en modo demo» abre una <b>caja de pruebas aislada</b>: interfaz completa, datos sin cifrar y separados de las bóvedas reales, con banner azul indicándolo. Sirve para aprender la app o enseñarla a un grupo. <b>No introduzcas datos reales de pacientes en demo</b> y no le des validez clínica.</p>
+<h3>4.3 Asistente de configuración (3 pasos)</h3>
+<ol>
+<li><b>Bienvenida:</b> resumen de funciones.</li>
+<li><b>Tipo de diabetes:</b> <b>DT1</b> activa calculadora de bolos, recuento estricto de hidratos, cetonas y modo cuidador (el botón «Medidas» pasa a «Insulina»). <b>DT2</b> simplifica: raciones visuales (1 ración = 10 g HC) y panel metabólico.</li>
+<li><b>Parámetros:</b> nombre, peso, talla, relación insulina/hidratos (por defecto 10–12 g por unidad), factor de sensibilidad (50 mg/dL por unidad), glucosa objetivo (110 mg/dL) y duración de insulina activa (240 min). Los valores por defecto <b>debe ajustarlos tu equipo sanitario</b>.</li>
+</ol>
+<p>La barra de navegación y los ajustes permanecen bloqueados hasta completar el asistente. Se cargan <b>90 días de datos simulados</b> para explorar: bórralos en Ajustes → Datos → Vaciar.</p>
+
+<!-- 5 -->
+<h2 id="s5">5. Interfaz y navegación</h2>
+<table>
+<tr><th>Pestaña</th><th>Contenido</th></tr>
+<tr><td>Inicio</td><td>Panel: última glucosa, flecha de tendencia, métricas de 14 días, adherencia.</td></tr>
+<tr><td>Comidas</td><td>Contador de hidratos, base de alimentos, escáner, comidas frecuentes. + enlaces Re-Late Nutrición y Comprar.</td></tr>
+<tr><td>Registro</td><td>Historial cronológico (últimas 80 entradas) y eventos.</td></tr>
+<tr><td>Informes</td><td>Gráfica AGP y PDF de una página.</td></tr>
+<tr><td>Salud</td><td>Semáforo metabólico, cribados anuales. + enlace Re-Late Riesgo Cardiovascular.</td></tr>
+<tr><td>Consejos</td><td>Educación: hipó 15-15, etiquetas, edulcorantes. + enlace Re-Late Ejercicio.</td></tr>
+<tr><td>Consulta <span class="badge b-pend">nueva</span></td><td>Equipo sanitario, mensajes/informes, pautas, videovisita, usuarios del dispositivo.</td></tr>
+</table>
+<p><b>Colores:</b> verde = en rango (70–180 mg/dL) · ámbar = fuera del objetivo (181–250) · rojo = &gt;250 o &lt;70 mg/dL.</p>
+
+<!-- 6 -->
+<h2 id="s6">6. Inicio: panel de control</h2>
+<ul>
+<li><b>Tarjeta de glucosa:</b> última lectura manual, antigüedad y <b>flecha de tendencia</b> (si las dos últimas lecturas están a &lt;90 min): ↑↑/↓↓ cambio rápido (&gt;2 mg/dL/min), ↑/↓ moderado (1–2), ↗/↘ lento (0,3–1), → estable.</li>
+<li><b>Métricas 14 días:</b> TIR objetivo &gt;70 %; media 80–130 mg/dL; GMI (HbA1c estimada); CV objetivo &lt;36 %.</li>
+<li><b>Adherencia a medicación:</b> verde ≥80 %, ámbar 50–79 %, rojo &lt;50 % (7 días).</li>
+</ul>
+
+<!-- 7 -->
+<h2 id="s7">7. Registrar glucosa</h2>
+<p>Recomendación orientativa: 4–6 tomas diarias (ayunas, precomidas, postcomidas, aleatorias). Rango admitido 20–600 mg/dL; se muestra también mmol/L de referencia (70 mg/dL ≈ 3,9; 180 mg/dL ≈ 10,0). La glucemia capilar es la referencia: el GMI es una estimación.</p>
+
+<!-- 8 -->
+<h2 id="s8">8. Comidas e hidratos (+ ecosistema Re-Late)</h2>
+<p>Constructor de plato con 13 categorías (incluida «Mis alimentos»). Índice glucémico (IG): bajo ≤55, medio 56–69, alto ≥70. Carga glucémica: CG = IG × HC / 100 (mejor predictor del pico). En DT2, raciones visuales de 10 g HC. Guarda combinaciones frecuentes para recargarlas con un toque.</p>
+<div class="info box"><b>Enlaces del ecosistema (tarjeta «Ecosistema Re-Late» al entrar en esta pestaña):</b><ul>
+<li><b>Re-Late · Nutrición Saludable:</b> registro de comidas, recetario cardiosaludable y seguimiento de tensión, pulso y peso.</li>
+<li><b>Re-Late · Aprende a comprar sano:</b> escáner de etiquetas y diagnóstico de la cesta según perfil (diabetes, celiaquía, cardiopatía).</li>
+</ul>Ambas apps son del mismo autor, guardan datos solo en tu dispositivo y están también pendientes de validación clínica. Abrir un enlace no transfiere datos: cada app gestiona los suyos.</div>
+
+<!-- 9 -->
+<h2 id="s9">9. Escáner de códigos de barras</h2>
+<p>Consulta la base pública Open Food Facts: azúcares, grasas, grasas saturadas, sal, fibra, proteínas, Nutri-Score (A–E) y NOVA (1–4). Si el producto no aparece, créalo manualmente con los datos «por 100 g» de la etiqueta. <b>Verifica siempre el dato escaneado con el envase antes de dosificar insulina.</b> Si falla: revisa HTTPS y permisos de cámara.</p>
+
+<!-- 10 -->
+<h2 id="s10">10. Insulina y calculadora de bolos</h2>
+<p>Registro de insulina (rápida y basal) por momento; máximo 200 UI por entrada (guarda contra erratas).</p>
+<div class="box danger"><b>La calculadora de bolos está bloqueada por seguridad.</b> Para activarla: 1) obtén tus parámetros de tu equipo médico; 2) introdúcelos en Ajustes → Parámetros de insulina; 3) activa el módulo «Calculadora de bolos»; 4) marca «Calculadora validada por mi equipo». Dosis = (HC / relación) + ((glucosa − objetivo) / sensibilidad) − insulina activa. Salvaguardas: si glucosa &lt;70 → dosis 0 y aviso de hipo; si dosis &gt;15 UI → advertencia.</div>
+<p>La app <b>no calcula automáticamente la insulina activa (IOB)</b> por la variabilidad metabólica: muestra un modelo orientativo (a 2 h ≈ 25 %, a 3 h ≈ 12,5 % de la dosis). Introduce la IOB que estime tu protocolo.</p>
+
+<!-- 11 -->
+<h2 id="s11">11. Registro y eventos</h2>
+<p>Últimas 80 entradas. Eventos contextuales: <b>ejercicio</b> (baja glucosa), <b>estrés/enfermedad</b> (sube), <b>ciclo menstrual</b> (resistencia), <b>cetonas</b>, <b>alcohol</b> (hipo retardada). Etiquetar eventos mejora la lectura del AGP.</p>
+
+<!-- 12 -->
+<h2 id="s12">12. Informes y PDF (AGP)</h2>
+<p>Perfil Glucémico Ambulatorio estándar: banda verde 70–180; línea gruesa = mediana; zona oscura = percentil 25–75; zona clara = 5–95. El PDF de una página es ideal para la consulta. <b>Al imprimir activa «Gráficos de fondo</b>» en el diálogo del navegador o perderás los colores.</p>
+
+<!-- 13 -->
+<h2 id="s13">13. Salud y panel metabólico (+ ecosistema)</h2>
+<p>Semáforo de objetivos: tensión &lt;130/80 mmHg; perímetro &lt;94 cm (H) / 80 cm (M); actividad ≥150 min/semana. Cribados anuales: fondo de ojo, microalbuminuria, pie, perfil lipídico (verde ≤365 días, ámbar &gt;365, rojo sin fecha).</p>
+<div class="info box"><b>Enlace en esta pestaña:</b> <b>Re-Late · Riesgo Cardiovascular</b> (calculadora de riesgo CV para contextualizar el panel metabólico). Mismo autor, datos locales, pendiente de validación.</div>
+
+<!-- 14 -->
+<h2 id="s14">14. Consejos educativos (+ ecosistema)</h2>
+<p><b>Regla 15-15 (hipoglucemia &lt;70):</b> toma 15 g de HC rápidos (vaso de zumo, 3 terrones) → espera 15 min → repite medición → si sigue &lt;70, repite → al estabilizar, HC de absorción lenta.</p>
+<p><b>Etiquetas:</b> azúcar bajo ≤5 g/100 g, alto &gt;22,5 g/100 g; fibra alta ≥6 g/100 g. Alias del azúcar: sacarosa, dextrosa, maltodextrina, jarabe de agave, panela, miel… <b>Edulcorantes:</b> preferentes stevia/eritritol/xilitol; moderación sucralosa/aspartamo/sacarina; evitar ciclamato y los «azúcares naturales» (miel, agave: son azúcares libres). <b>Maltitol:</b> cuenta ~50 % de sus gramos como hidratos eficaces (IG ≈ 35).</p>
+<div class="info box"><b>Enlace en esta pestaña:</b> <b>Re-Late · Ejercicio Saludable</b> (sesiones, zonas de frecuencia cardíaca y consejos cardiovasculares). Mismo autor, datos locales, pendiente de validación.</div>
+
+<!-- 15 -->
+<h2 id="s15">15. Consulta: tu equipo sanitario <span class="badge b-pend">pendiente de validación</span></h2>
+<p>La pestaña <b>Consulta</b> organiza la comunicación con tu equipo. GlucoLuz <b>no tiene servidores</b>: todo se redacta y guarda en tu dispositivo, cifrado con tu bóveda; el envío lo hacen tus propias apps de correo o WhatsApp.</p>
+<ul>
+<li><b>Tu equipo:</b> alta de contactos (nombre, perfil, e-mail, teléfono con prefijo +34…).</li>
+<li><b>Mensaje o informe:</b> destinatario, asunto, texto y plantillas (revisión de pautas, envío de informe, registro de hipoglucemias, solicitud de cita). Botones: <span class="kbd">Correo</span> abre tu gestor; <span class="kbd">WhatsApp</span> abre el chat; <span class="kbd">Copiar</span> lleva el texto al portapapeles. Cada envío queda en el <b>registro de intercambios</b> (solo local).</li>
+<li><b>Pautas:</b> perfiles facultativo/enfermería crean pautas («modo profesional»); el paciente las ve en «solo lectura» y puede «Preparar envío» para solicitar aclaraciones.</li>
+<li><b>Videovisita:</b> introduce el enlace de la plataforma de tu centro y «Abrir videovisita» la lanza en pestaña nueva. GlucoLuz <b>no aloja videollamadas</b>.</li>
+<li><b>Usuarios de este dispositivo:</b> alta/baja de perfiles, cambio de contraseña y bloqueo inmediato.</li>
+</ul>
+<div class="box danger"><b>Límites del canal:</b> el correo ordinario y WhatsApp <b>no son canales clínicos cifrados de extremo a extremo</b> para datos de salud. Úsalos solo con el consentimiento de tu centro o mediante el portal de paciente oficial cuando exista. Las pautas redactadas aquí son <b>borradores de comunicación</b>: su validez clínica exige confirmación por el canal oficial del centro. Antes de cualquier uso clínico del módulo deben validarse canal, protocolo y cumplimiento MDR/RGPD.</div>
+<p>Para adjuntar el informe, génervalo antes en Informes → PDF.</p>
+
+<!-- 16 -->
+<h2 id="s16">16. Seguridad, privacidad y RGPD</h2>
+<h3>16.1 Qué datos existen y dónde</h3>
+<p>Únicamente en el almacenamiento local de tu navegador (claves <code>glucoluz_*</code>): registros de salud, perfiles locales (nombre, usuario, rol y «salt»), bóvedas cifradas por perfil y datos de demo. <b>No hay servidores, ni analítica, ni cookies de terceros, ni cesiones a terceros, ni transferencias internacionales.</b></p>
+<h3>16.2 Protección técnica</h3>
+<ul>
+<li>Cifrado <b>AES-256-GCM</b> por perfil; clave derivada de tu contraseña con <b>PBKDF2-SHA256, 150.000 iteraciones</b>; la contraseña nunca se almacena.</li>
+<li>Auto-bloqueo a los 15 min de inactividad; bloqueo manual; la clave no persiste en disco.</li>
+<li>El modo demo está aislado y no se mezcla con bóvedas reales.</li>
+</ul>
+<h3>16.3 Tus derechos RGPD (y cómo ejercerlos)</h3>
+<table>
+<tr><th>Derecho</th><th>Cómo se ejerce en GlucoLuz</th></tr>
+<tr><td>Acceso y portabilidad</td><td>Ajustes → Datos → <b>Exportar</b> (JSON completo).</td></tr>
+<tr><td>Rectificación</td><td>Editando o eliminando entradas en Registro.</td></tr>
+<tr><td>Supresión («olvido»)</td><td>Ajustes → Datos → <b>Eliminar</b>, o borrar los datos del navegador. Irreversible.</td></tr>
+<tr><td>Limitación del tratamiento</td><td>Usar el <b>modo demo</b> para pruebas sin datos reales.</td></tr>
+<tr><td>Base jurídica</td><td>Consentimiento explícito del interesado (art. 9.2.a RGPD, datos de salud), prestado al crear tu cuenta y revocable con el borrado.</td></tr>
+</table>
+<div class="box warn"><b>Riesgos residuales que dependen de ti:</b> un malware en el dispositivo o una contraseña débil reducen la protección del cifrado local; el envío por correo/WhatsApp saca el contenido del dispositivo bajo la política del canal elegido; borrar los datos del navegador destruye la bóveda sin recuperación. Recomendaciones: desbloqueo del dispositivo, contraseña robusta, copias JSON periódicas, no usar equipos compartidos.</div>
+<p><b>Menores:</b> uso bajo supervisión del tutor. <b>Responsable del tratamiento:</b> al no existir servidores ni flujo de datos hacia el autor, la responsabilidad del dato es del usuario-custodio del dispositivo; si el proyecto da el salto a producto sanitario, se designará responsable/DPO conforme al RGPD (ver sección 17).</p>
+
+<!-- 17 -->
+<h2 id="s17">17. Validación sanitaria: qué queda pendiente</h2>
+<p>Como software que apoya decisiones de dosificación de insulina, su uso clínico lo clasificaría como <b>producto sanitario clase IIa (MDR 2017/745)</b>. Documentación <b>ya disponible</b>: este manual de usuario, el manual técnico (fórmulas y trazabilidad), política de privacidad, licencia MIT y changelog público.</p>
+<table>
+<tr><th>Documento exigido</th><th>Norma</th><th>Estado</th></tr>
+<tr><td>Gestión de riesgos del software</td><td>ISO 14971</td><td><span class="badge b-pend">Pendiente</span></td></tr>
+<tr><td>Evaluación clínica y evidencia de exactitud (vs. glucemia de referencia)</td><td>MDR Anexo XIV</td><td><span class="badge b-pend">Pendiente</span></td></tr>
+<tr><td>Ingeniería de usabilidad</td><td>IEC 62366-1</td><td><span class="badge b-pend">Pendiente</span></td></tr>
+<tr><td>Ciclo de vida del software</td><td>IEC 62304</td><td><span class="badge b-pend">Pendiente</span></td></tr>
+<tr><td>Sistema de gestión de calidad</td><td>ISO 13485</td><td><span class="badge b-pend">Pendiente</span></td></tr>
+<tr><td>Etiquetado/UDI, registro y declaración de conformidad</td><td>MDR / AEMPS (RNPD)</td><td><span class="badge b-pend">Pendiente</span></td></tr>
+<tr><td>Vigilancia poscomercialización y trazabilidad de incidentes</td><td>MDR arts. 83-86</td><td><span class="badge b-pend">Pendiente</span></td></tr>
+<tr><td>Autenticación certificada y canal clínico seguro</td><td>ESquema Nacional / guía AEMPS</td><td><span class="badge b-pend">Pendiente</span></td></tr>
+</table>
+<p><b>Hoja de ruta:</b> 1) piloto de validación con un equipo de endocrinología/educación (protocolo, criterios, consentimiento); 2) completación del expediente técnico; 3) organismo notificado y marcado CE. Mientras tanto, las funciones 1.6.x se ofrecen como <b>preparación para la validación</b>, con los avisos visibles integrados en la app.</p>
+
+<!-- 18 -->
+<h2 id="s18">18. Alarmas: cuándo consultar de urgencia</h2>
+<div class="box danger"><ul>
+<li>Glucosa &lt;54 mg/dL.</li>
+<li>Pérdida de conciencia o convulsiones: <b>llama al 112</b>.</li>
+<li>Glucosa &gt;250 mg/dL con cetonas o vómitos (riesgo de cetoacidosis).</li>
+<li>Herida o enrojecimiento en el pie que no cura en 24–48 h.</li>
+<li>Más de 3 hipoglucemias en 14 días.</li>
+</ul></div>
+
+<!-- 19 -->
+<h2 id="s19">19. Preguntas frecuentes</h2>
+<table>
+<tr><th>Pregunta</th><th>Respuesta</th></tr>
+<tr><td>He olvidado mi contraseña.</td><td>No hay recuperación posible (la clave se deriva de ella). Restaura una copia JSON exportada desde otro perfil o reinstala el asistente; perderás la bóveda cifrada.</td></tr>
+<tr><td>¿Puede mi médico ver mis datos?</td><td>Solo si tú se los envías (PDF del informe o export JSON). No hay acceso remoto.</td></tr>
+<tr><td>¿Qué significa el chip de color arriba?</td><td>Perfil activo y su rol; tócalo para bloquear la sesión y cambiar de usuario.</td></tr>
+<tr><td>¿Por qué se bloquea solo?</td><td>Auto-bloqueo a los 15 min de inactividad para proteger los datos de salud.</td></tr>
+<tr><td>¿El modo demo toca mis datos?</td><td>No: usa una caja aislada (clave <code>glucoluz_demo_v1</code>).</td></tr>
+<tr><td>Configuración bloqueada al abrir.</td><td>Completa primero el asistente de 3 pasos.</td></tr>
+<tr><td>Móvil nuevo / sin datos.</td><td>Exporta JSON en el viejo e impórtalo en el nuevo. La bóveda cifrada no se «migra»: se recrea con el asistente y se restaura desde copia.</td></tr>
+<tr><td>GMI ≠ HbA1c de analítica.</td><td>El GMI es una estimación (puede diferir ±0,5 %); la analítica es la referencia.</td></tr>
+<tr><td>¿Hay publicidad o rastreo?</td><td>No: sin cookies de terceros, sin analítica, sin servidores.</td></tr>
+</table>
+
+<!-- 20 -->
+<h2 id="s20">20. Glosario</h2>
+<table>
+<tr><th>Término</th><th>Significado</th></tr>
+<tr><td>TIR</td><td>Tiempo en rango (70–180 mg/dL). Objetivo &gt;70 %.</td></tr>
+<tr><td>GMI</td><td>Indicador glucémico (HbA1c estimada a partir de la media).</td></tr>
+<tr><td>CV</td><td>Coeficiente de variación: estabilidad. Objetivo &lt;36 %.</td></tr>
+<tr><td>IOB</td><td>Insulina activa («insulin on board»).</td></tr>
+<tr><td>ICR / ISF</td><td>Relación insulina/hidratos · factor de sensibilidad.</td></tr>
+<tr><td>AGP</td><td>Perfil Glucémico Ambulatorio (gráfica estándar).</td></tr>
+<tr><td>PWA</td><td>Aplicación web progresa e instalable sin tienda.</td></tr>
+<tr><td>BEDCA</td><td>Base Española de Composición de Alimentos.</td></tr>
+<tr><td>MDR</td><td>Reglamento (UE) 2017/745 de productos sanitarios.</td></tr>
+<tr><td>RGPD</td><td>Reglamento (UE) 2016/679 de protección de datos.</td></tr>
+<tr><td>AES-256-GCM / PBKDF2</td><td>Cifrado simétrico autenticado / derivación de clave con 150.000 iteraciones.</td></tr>
+</table>
+
+<footer>
+GlucoLuz v1.6.6 · Manual de usuario · Diciembre 2026 · © Miguel Ángel Layunta López · Licencia MIT.<br>
+Uso educativo. No es un producto sanitario validado. Datos exclusivamente locales conforme al RGPD (UE) 2016/679.<br>
+https://miguel-angel-layunta-lopez.github.io/glucoluz/
+</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script>
+(function(){
+var url='https://miguel-angel-layunta-lopez.github.io/glucoluz/';
+var box=document.getElementById('qr');
+try{
+  var qr=qrcode(0,'M'); qr.addData(url); qr.make();
+  box.innerHTML=qr.createSvgTag({cellSize:3,margin:2,scalable:true})+'<p>Escanea para abrir la app</p>';
+}catch(e){
+  box.innerHTML='<p style="font-size:11px;word-break:break-all">glucoluz:<br>'+url+'</p>';
+}
+})();
+</script>
+</body>
+</html>

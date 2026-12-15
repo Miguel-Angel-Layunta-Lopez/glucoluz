@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mobile-web-app-capable" content="yes">
+<title>GlucoLuz · Manual Técnico · v1.6.6</title>
+<style>
+:root{--brand:#0d9488;--brand2:#0f766e;--ink:#0b1220;--muted:#64748b;--line:#e2e8f0;--bg:#f4f7fa;--card:#fff;--high:#f59e0b;--low:#dc2626;--ok:#16a34a;--info:#6366f1}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;font-size:15px}
+.wrap{max-width:880px;margin:0 auto;padding:22px 18px 60px}
+.cover{background:linear-gradient(140deg,#0f766e,#14b8a6);color:#fff;border-radius:22px;padding:30px 26px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.cover .txt{flex:1;min-width:240px}
+.cover h1{margin:0 0 4px;font-size:30px;letter-spacing:-.02em}
+.cover .sub{opacity:.92;font-size:14px;margin:0 0 10px}
+.cover .meta{font-size:12.5px;opacity:.85}
+.qrbox{background:#fff;border-radius:14px;padding:10px;text-align:center;min-width:150px}
+.qrbox svg{width:132px;height:132px;display:block;margin:0 auto}
+.qrbox p{margin:6px 0 0;font-size:10.5px;color:var(--muted)}
+h2{font-size:20px;margin:30px 0 10px;padding-bottom:6px;border-bottom:3px solid var(--brand);letter-spacing:-.01em}
+h3{font-size:16px;margin:18px 0 6px;color:var(--brand2)}
+p,li{margin:6px 0}
+ul,ol{padding-left:22px}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#eef7f5;font-weight:700}
+.box{border-radius:14px;padding:12px 14px;margin:12px 0;font-size:13.5px;border:1px solid}
+.warn{background:#fef6e7;border-color:var(--high)}
+.danger{background:#fdecec;border-color:var(--low)}
+.info{background:#eef0fd;border-color:var(--info)}
+.okbox{background:#eafaf0;border-color:var(--ok)}
+.badge{display:inline-block;border-radius:999px;font-size:11px;font-weight:800;padding:2px 9px;vertical-align:1px;white-space:nowrap}
+.b-ok{background:#eafaf0;color:var(--ok);border:1px solid var(--ok)}
+.b-pend{background:#fef6e7;color:#b45309;border:1px solid var(--high)}
+.b-no{background:#fdecec;color:var(--low);border:1px solid var(--low)}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;columns:2;column-gap:28px;font-size:13px}
+.toc a{color:var(--brand2);text-decoration:none}
+.toc ol{margin:0;padding-left:20px}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace}
+code{background:#eef2f6;border-radius:5px;padding:1px 5px;font-size:12.5px}
+pre{background:#0b1220;color:#d7e3ee;border-radius:12px;padding:12px 14px;font-size:12px;overflow-x:auto;margin:10px 0}
+.eq{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:10px;padding:9px 13px;margin:9px 0;font-size:14px}
+sup.ref{color:var(--brand2);font-weight:700}
+footer{margin-top:36px;padding-top:14px;border-top:2px solid var(--brand);font-size:12px;color:var(--muted)}
+a{color:var(--brand2)}
+@media (max-width:640px){.toc{columns:1}}
+@media print{
+body{background:#fff;font-size:10pt}
+.wrap{max-width:100%;padding:0}
+.cover{border-radius:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.box,table,pre,.eq,.qrbox{break-inside:avoid}
+h2,h3{break-after:avoid}
+p,li{orphans:2;widows:2}
+a{color:inherit;text-decoration:none}
+}
+@page{size:A4;margin:13mm}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="cover">
+<div class="txt">
+  <h1>GlucoLuz · Manual técnico</h1>
+  <p class="sub">Versión 1.6.7 · Diciembre 2026</p>
+  <p class="sub">Especificación de arquitectura, fórmulas, métricas, geometría gráfica, fuentes y trazabilidad para el expediente de validación sanitaria.</p>
+  <p class="meta">Autor: Miguel Ángel Layunta López<br>
+  Web: https://miguel-angel-layunta-lopez.github.io/glucoluz/<br>
+  Licencia MIT · Documento de referencia técnica (no instrucciones de uso: ver Manual de usuario).</p>
+</div>
+<div class="qrbox" id="qr"><p>Escanea para abrir la app</p></div>
+</div>
+
+<h2>Control del documento</h2>
+<table>
+<tr><th>Campo</th><th>Valor</th></tr>
+<tr><td>Versión del software descrita</td><td>GlucoLuz 1.5.0 (núcleo) + módulo consulta.js 1.6.6-rc1</td></tr>
+<tr><td>Fecha</td><td>2026-12-15</td></tr>
+<tr><td>Autor</td><td>Miguel Ángel Layunta López</td></tr>
+<tr><td>Componentes</td><td>index.html (SPA), sw.js (service worker), consulta.js (módulo de acceso/consulta/boveda/ecosistema), manifest, iconos</td></tr>
+<tr><td>Estado regulatorio</td><td><span class="badge b-pend">Pendiente de validación sanitaria (MDR 2017/745)</span> — este documento es insumo del expediente técnico, no declaración de conformidad</td></tr>
+</table>
+
+<h2 id="indice">Índice</h2>
+<div class="toc">
+<ol>
+<li><a href="#p1">Parte I · Arquitectura</a> (componentes, arranque, bóveda, roles, vigilante, datos, SW, render)</li>
+<li><a href="#p2">Parte II · Fórmulas y fuentes</a> (conversiones, estadística, métricas glucémicas, nutrición, bolos, IOB, antropometría, escáner)</li>
+<li><a href="#p3">Parte III · Geometría gráfica</a> (sistema, donut TIR, AGP, sparklines, accesibilidad)</li>
+<li><a href="#p4">Parte IV · Calidad, RGPD y validación</a> (precisión, inventario de datos, expediente MDR, limitaciones)</li>
+<li><a href="#p5">Trazabilidad fórmula → fuente</a></li>
+<li><a href="#p6">Constantes maestras</a></li>
+<li><a href="#p7">Referencias bibliográficas</a></li>
+</ol>
+</div>
+
+<!-- ============ PARTE I ============ -->
+<h2 id="p1">Parte I · Arquitectura y datos</h2>
+
+<h3>1. Mapa de componentes</h3>
+<table>
+<tr><th>Componente</th><th>Archivo</th><th>Responsabilidad</th><th>Estado</th></tr>
+<tr><td>Núcleo de la app</td><td>index.html</td><td>SPA monolítica: UI, estado, cálculos, SVG, PDF, escáner</td><td><span class="badge b-ok">Funcional</span></td></tr>
+<tr><td>Service Worker</td><td>sw.js</td><td>Caché versionada de la app shell; network-first para el documento HTML</td><td><span class="badge b-ok">Funcional</span></td></tr>
+<tr><td>Módulo de acceso y consulta</td><td>consulta.js (v1.6.6)</td><td>Bóveda cifrada por perfil, roles, pantalla de acceso, modo demo, pestaña Consulta, enlaces ecosistema, auto-bloqueo</td><td><span class="badge b-ok">Funcional</span> <span class="badge b-pend">pendiente de validación</span></td></tr>
+<tr><td>Manuales</td><td>manual-usuario.html · manual-tecnico.html</td><td>IFU de usuario y especificación técnica</td><td><span class="badge b-ok">Este documento</span></td></tr>
+<tr><td>Privacidad</td><td>PRIVACY.md</td><td>Política de privacidad (RGPD)</td><td><span class="badge b-ok">Funcional</span></td></tr>
+</table>
+
+<h3>2. Secuencia de arranque</h3>
+<ol>
+<li><code>consulta.js</code> se carga <b>antes</b> del script principal de la app: instala el Proxy sobre <code>window.localStorage</code> (shim de bóveda) y sus estilos.</li>
+<li>Se lee la sesión: si existe espejo y clave en <code>sessionStorage</code>, se importa la clave AES y la app queda desbloqueada; si no, se muestra la pantalla de acceso (crear cuenta / desbloquear / demo).</li>
+<li>El <i>watchdog</i> de inyección espera a que la barra de pestañas exista en el DOM (máx. 20 intentos + observador permanente) e inserta la pestaña «Consulta» y las tarjetas del ecosistema.</li>
+<li>La app principal arranca su render completo (ver §9: reconstrucción total del DOM en cada cambio de estado — razón de ser del watchdog).</li>
+<li>En <code>pagehide</code> y <code>visibilitychange→hidden</code>, el espejo se re-cifra a <code>localStorage</code> (persist).</li>
+</ol>
+
+<h3>3. Bóveda cifrada por perfil (consulta.js §crypto)</h3>
+<p>Cada usuario del dispositivo tiene una bóveda independiente. La clave <b>no se almacena</b>: se deriva de la contraseña con PBKDF2-HMAC-SHA256 (150.000 iteraciones, salt aleatorio de 16 bytes por usuario, guardado en el registro de usuarios). El contenido se sella con <b>AES-256-GCM</b> (IV de 12 bytes aleatorios por escritura).<sup class="ref">[15][17]</sup></p>
+<pre>// Formato del blob de bóveda (clave: glucoluz_vault_v1::&lt;usuario&gt;)
+{ "v":1, "alg":"AES-256-GCM", "kdf":"PBKDF2-SHA256", "iter":150000,
+"iv":"&lt;base64&gt;", "ct":"&lt;base64&gt;" }</pre>
+<table>
+<tr><th>Elemento</th><th>Dónde vive</th><th>Protección</th></tr>
+<tr><td>Espejo de datos en claro (mientras la sesión está abierta)</td><td><code>sessionStorage</code> (memoria de la pestaña)</td><td>Desaparece al cerrar la pestaña; nunca se escribe en disco</td></tr>
+<tr><td>Clave AES exportada (raw, base64)</td><td><code>sessionStorage</code></td><td>Solo durante la sesión viva</td></tr>
+<tr><td>Bóveda cifrada</td><td><code>localStorage</code></td><td>AES-256-GCM con clave derivada de la contraseña</td></tr>
+<tr><td>Registro de usuarios (alias, usuario, rol, salt, iter)</td><td><code>localStorage</code> (<code>glucoluz_auth_v1</code>)</td><td>Metadatos no sensibles; <b>sin contraseña, sin hash de contraseña</b></td></tr>
+</table>
+<div class="box warn"><b>Modelo de amenaza y límites:</b> el cifrado protege el <i>en reposo</i> local. No protege frente a malware activo con permisos del navegador, ni sustituye una autenticación certificada (no hay MFA, ni registro de intentos, ni revocación remota). OWASP recomienda ≥600.000 iteraciones PBKDF2-HMAC-SHA256<sup class="ref">[16]</sup>; el valor actual (150.000) es un compromiso rendimiento/móvil y figura como <b>mejora pendiente</b> en el expediente (§24).</div>
+
+<h3>4. Control de acceso y roles</h3>
+<table>
+<tr><th>Rol</th><th>Registro de datos</th><th>Crear pautas</th><th>Ver pautas</th><th>Gestión de usuarios</th><th>Mensajes</th></tr>
+<tr><td>Paciente</td><td>Sí</td><td>No</td><td>Sí (solo lectura)</td><td>No</td><td>Redactar/enviar</td></tr>
+<tr><td>Facultativo</td><td>Sí (perfil activo)</td><td>Sí</td><td>Sí</td><td>Sí</td><td>Redactar/enviar</td></tr>
+<tr><td>Enfermería</td><td>Sí</td><td>Sí</td><td>Sí</td><td>Sí</td><td>Redactar/enviar</td></tr>
+<tr><td>Administración</td><td>Sí</td><td>No</td><td>Sí</td><td>Sí</td><td>Redactar/enviar</td></tr>
+<tr><td>Demo</td><td>Sí (caja aislada)</td><td>Sí (demo)</td><td>Sí</td><td>Sí</td><td>Sin envío real</td></tr>
+</table>
+<ul>
+<li>Comprobación de contraseña = intento de descifrado de la bóveda (si GCM falla la etiqueta de autenticidad, se rechaza: no existe verificación de contraseña aparte).</li>
+<li>Auto-bloqueo: 15 min de inactividad (listeners click/keydown/touchstart + chequeo cada 30 s) → se destruye espejo y clave en memoria y se recarga la app.</li>
+<li>Aislamiento de perfiles: cada perfil ve el <code>localStorage</code> migrado a su bóveda; las claves técnicas de la app quedan bajo el shim y solo existen en claro dentro del espejo de la sesión activa.</li>
+<li>Contraseña: mínimo 6 caracteres, nunca almacenada, sin recuperación. Cambio de contraseña = re-cifrado de la bóveda con salt nuevo.</li>
+</ul>
+
+<h3>5. Inyección «vigilante» del módulo (v1.6.6)</h3>
+<p>El núcleo de GlucoLuz usa reconstrucción total del DOM: cada cambio de estado o de pestaña regenera la barra y las vistas por <code>innerHTML</code>, destruyendo cualquier nodo inyectado previamente. Disección del mecanismo:</p>
+<table>
+<tr><th>Pieza</th><th>Función</th></tr>
+<tr><td><code>hitFor(label)</code></td><td>Localiza los botones <b>Comidas / Salud / Consejos</b> por texto exacto en <code>nav.tabbar</code> (sin depender de ids ni clases estables).</td></tr>
+<tr><td><code>ensureButton()</code></td><td>Clona el botón Consejos, le <b>despoja de todos los atributos <code>data-*</code>, <code>aria-*</code>, <code>onclick</code> e <code>href</code></b> (para no secuestrar la delegación de eventos de la app) y lo inserta tras él.</td></tr>
+<tr><td><code>fixNavLayout()</code></td><td>Si el 6.º botón queda fuera del área visible (grid de columnas fijas), fuerza <code>grid-template-columns: repeat(N, minmax(0,1fr))</code> al número real de hijos.</td></tr>
+<tr><td><code>activeLabel()</code></td><td>Detecta la pestaña activa por tres vías redundantes: clase exclusiva del botón activo (análisis de frecuencia de clases), <code>aria-selected/aria-current</code>, y texto del encabezado de la página visible.</td></tr>
+<tr><td><code>heal()</code> + MutationObserver</td><td>Vigilante: tras cada mutación (debounce 250 ms) re-inserta el botón si falta, reinyecta la tarjeta del ecosistema en la página visible según <code>activeLabel()</code> y mantiene el panel Consulta si está activo.</td></tr>
+<tr><td><code>showMine()/leaveMine()</code></td><td>Al abrir Consulta: oculta las páginas de la app con estilo inline; al pulsar cualquier pestaña real (captura de documento, fase capture): las devuelve a la app limpiando los inline styles.</td></tr>
+</table>
+<div class="info box"><b>Reparto de enlaces del ecosistema (requisito funcional):</b> Comidas → Re-Late Nutrición + Re-Late Comprar · Salud → Re-Late Riesgo Cardiovascular · Consejos → Re-Late Ejercicio. La tarjeta completa solo aparece en Consulta como respaldo si la detección de pestaña activa fallase. Los enlaces son navegación externa con <code>rel="noopener"</code>: <b>no fluyen datos entre apps</b>.</div>
+<p>Diagnóstico en consola: <code>GlucoLuzConsulta.status()</code> → <code>{injected, glActivo, botonPresente, botonVisible, pestanaActiva, tarjetasInyectadas, paginasApp}</code>; <code>.diag()</code> lista los botones de la barra; <code>.fix()</code> fuerza una reparación manual.</p>
+
+<h3>6. Modelo de datos y entidades</h3>
+<p>Estado único plano en memoria, serializado a JSON. Sin base de datos relacional; las listas se recorren linealmente al render.</p>
+<table>
+<tr><th>Entidad</th><th>Campos</th><th>Unidades</th><th>Notas</th></tr>
+<tr><td>Glucemia</td><td>value, timestamp, moment</td><td>mg/dL</td><td>Momentos: ayunas, precomida, postcomida, aleatoria</td></tr>
+<tr><td>Comida</td><td>slot, items, carbs, avgGI, bolus</td><td>g, UI</td><td>Instantánea del carrito al guardar</td></tr>
+<tr><td>Evento</td><td>type, note, timestamp</td><td>—</td><td>ejercicio, estrés, enfermedad, ciclo, cetonas, alcohol</td></tr>
+<tr><td>Medida</td><td>weight, perimeter, systolic, diastolic</td><td>kg, cm, mmHg</td><td>Campos opcionales por registro</td></tr>
+<tr><td>Insulina</td><td>id, t, v, type, slot</td><td>UI</td><td>type: rápida/lenta; guard 0–200 UI</td></tr>
+<tr><td>Alimento</td><td>EAN, name, brand, carbs/100g, GI, portion</td><td>g</td><td>Manual o escaneado (OFF)</td></tr>
+<tr><td>Medicación</td><td>name, dose, time</td><td>—</td><td>Base de adherencia</td></tr>
+<tr><td><b>AuthUser</b> (1.6.x)</td><td>u, name, role, salt, iter, enc, created</td><td>—</td><td>Metadatos de cuenta; sin contraseña</td></tr>
+<tr><td><b>Session</b> (1.6.x)</td><td>u, name, role, demo</td><td>—</td><td>sessionStorage + opcional localStorage</td></tr>
+<tr><td><b>Consulta</b> (1.6.x)</td><td>team[], log[], pautas[], video</td><td>—</td><td>Clave lógica <code>glucoluz_consulta_v1</code> dentro de la bóveda del perfil</td></tr>
+</table>
+<p><b>Parámetros de perfil:</b> tipo (DT1/DT2); ICR vector de 4 (1–100 g/UI); ISF (5–300 mg/dL/UI); objetivo (60–200, def. 110); duración insulina (60–600 min, def. 240).<br>
+<b>Ventanas temporales:</b> 24 h (diaria) · 14 d (TIR/GMI/CV/AGP)<sup class="ref">[1][2]</sup> · 7 d (adherencia) · 90 d (antropometría) · 365 d (cribados) · 15 min (auto-bloqueo, 1.6.x).</p>
+
+<h3>7. Persistencia: claves de almacenamiento</h3>
+<table>
+<tr><th>Clave</th><th>Almacén</th><th>Contenido</th><th>Cifrado</th></tr>
+<tr><td><code>glucoluz_vault_v1::&lt;usuario&gt;</code></td><td>localStorage</td><td>Bóveda del perfil (todos los datos de la app)</td><td><b>AES-256-GCM</b></td></tr>
+<tr><td><code>glucoluz_auth_v1</code></td><td>localStorage</td><td>Usuarios locales (alias, rol, salt, iter)</td><td>No (no sensible)</td></tr>
+<tr><td><code>glucoluz_sess_v1</code></td><td>session + localStorage*</td><td>Sesión actual (*solo si «recordar»)</td><td>No (no sensible)</td></tr>
+<tr><td><code>glucoluz_mirror_v1</code> / <code>glucoluz_key_v1</code></td><td>sessionStorage</td><td>Espejo en claro y clave exportada (sesión viva)</td><td>Volatile</td></tr>
+<tr><td><code>glucoluz_demo_v1</code></td><td>localStorage</td><td>Caja de pruebas del modo demo (aislada)</td><td>No (por diseño)</td></tr>
+<tr><td>Claves del núcleo (estado, perfil, alimentos, etc.)</td><td>localStorage</td><td>Redirigidas por el shim a la bóveda del perfil</td><td>Según perfil</td></tr>
+</table>
+<p><b>Migración:</b> en la primera creación de cuenta, las claves del núcleo preexistentes se mueven a la bóveda (<code>migrateLegacy</code>), garantizando continuidad con datos de v1.5.x.</p>
+
+<h3>8. Service Worker y caché</h3>
+<ul>
+<li>Caché versionada: <code>glucoluz-&lt;VERSION&gt;</code>; el bump de <code>VERSION</code> en <code>sw.js</code> elimina las cachés antiguas (invalidación determinista).</li>
+<li>Estrategia: <i>network-first</i> para el documento HTML; <i>precache</i> del app shell (icons, manifest, <b>consulta.js</b> en APP_SHELL).</li>
+<li>Requisito de despliegue: archivo <code>.nojekyll</code> en la raíz (GitHub Pages clásico sin Jekyll) y Markdown ASCII (sin emojis) para evitar fallos de build por UTF-8.</li>
+</ul>
+
+<h3>9. Render y validación de entrada</h3>
+<ul>
+<li><b>Reconstrucción total:</b> cada cambio de estado repinta el UI (motivo del watchdog §5).</li>
+<li>Validaciones: glucemia 20–600 mg/dL · insulina 0–200 UI (guarda anti-errata) · contraseña ≥6 · teléfono con dígitos normalizados para <code>wa.me</code> · URL de videovisita <code>^https?://</code> obligatorio.</li>
+<li>Redondeo de dosis a 0,5 UI: <code>D_final = round(D_cruda / 0.5) * 0.5</code> (pasos de pluma).</li>
+<li>Escape HTML en todo texto dinámico (<code>esc()</code>) para evitar inyección en el render por innerHTML.</li>
+</ul>
+
+<!-- ============ PARTE II ============ -->
+<h2 id="p2">Parte II · Fórmulas clínicas y sus fuentes</h2>
+
+<h3>10. Conversiones</h3>
+<table>
+<tr><th>Magnitud</th><th>Fórmula</th><th>Fuente</th></tr>
+<tr><td>Glucosa mmol/L</td><td>mg/dL ÷ 18,0182 (simplificada 18)</td><td>Masa molar de la glucosa; IUPAC<sup class="ref">[19]</sup></td></tr>
+<tr><td>Sal a partir de sodio</td><td>sal (g) = sodio (g) × 2,542</td><td>M(NaCl)/M(Na) = 58,44/22,99<sup class="ref">[19]</sup></td></tr>
+<tr><td>Energía</td><td>1 kcal = 4,184 kJ</td><td>Definición termodinámica de caloría</td></tr>
+</table>
+
+<h3>11. Estadística descriptiva</h3>
+<div class="eq">μ = (1/n)·Σ vᵢ &nbsp;&nbsp; σ = √[(1/n)·Σ(vᵢ−μ)²] &nbsp;&nbsp; CV = (σ/μ)×100 %</div>
+<p>Percentilos por <b>interpolación lineal tipo 7</b> (idéntico a Excel <code>PERCENTILE.INC</code> y a la opción por defecto de R): Hyndman &amp; Fan 1996.<sup class="ref">[18]</sup> Objetivo CV &lt; 36 % (consenso ATTD).<sup class="ref">[1]</sup></p>
+
+<h3>12. Métricas glucémicas (consenso ATTD/AGP)</h3>
+<table>
+<tr><th>Rango</th><th>mg/dL</th><th>Objetivo anual</th></tr>
+<tr><td>Muy baja (TBR L2)</td><td>&lt;54</td><td>&lt;1 %</td></tr>
+<tr><td>Baja (TBR L1)</td><td>54–69</td><td>&lt;4 %</td></tr>
+<tr><td>En rango (TIR)</td><td>70–180</td><td>&gt;70 %</td></tr>
+<tr><td>Alta (TAR L1)</td><td>181–250</td><td>&lt;25 %</td></tr>
+<tr><td>Muy alta (TAR L2)</td><td>&gt;250</td><td>&lt;5 %</td></tr>
+</table>
+<p>Fuente: Battelino et al. 2019 (ATTD Consensus).<sup class="ref">[1]</sup> Ventana estándar de cálculo: 14 días.<sup class="ref">[1][2]</sup></p>
+<div class="eq">GMI (%) = 3,31 + 0,02392 × μ<sub>mg/dL</sub> &nbsp;&nbsp; <i>(indicador de gestión glucémica, consenso AGP)<sup class="ref">[1][2]</sup></i></div>
+<div class="eq">eAG (mg/dL) = 28,7 × HbA1c(%) − 46,7 &nbsp;&nbsp; <i>(regresión DCCT; Nathan et al. 2008)<sup class="ref">[3]</sup></i></div>
+<div class="eq">r = (vᵢ − vᵢ₋₁) / (tᵢ − tᵢ₋₁) &nbsp; mg/dL/min &nbsp;&nbsp; <i>(flechas de tendencia: ↑↑/↑/→/↓/↓↓ con umbrales ±2, ±1, ±0,3; descartada si Δt &gt; 90 min; formato estandarizado AGP)<sup class="ref">[2]</sup></i></div>
+
+<h3>13. Nutrición: hidratos, IG y carga glucémica</h3>
+<div class="eq">HC (g) = (hc/100 g × masa g) / 100 &nbsp;&nbsp; CG = IG × HC / 100 &nbsp;&nbsp; IG<sub>plato</sub> = (Σ CGₖ / Σ HCₖ) × 100</div>
+<ul>
+<li>Clasificación IG: bajo ≤55 · medio 56–69 · alto ≥70; y CG: baja ≤10 · media 11–19 · alta ≥20. Tablas internacionales de IG/CG.<sup class="ref">[7][8][9]</sup></li>
+<li><b>IG por defecto 55</b> cuando el alimento no tiene IG conocido: aproximación conservadora de dieta mixta mediterránea (práctica de diseño, coherente con la media de dietas mixmas reportadas en [7]).</li>
+<li><b>Maltitol:</b> IG ≈ 35<sup class="ref">[8]</sup>; la app cuenta ~50 % de sus gramos como HC eficaces — redondeo <b>conservador por encima</b> del 35 % para no subdosificar cobertura.</li>
+<li>Umbrales de etiqueta: azúcar «bajo» ≤5 g/100 g y sal «bajo» ≤0,12 g/100 g (Reglamento (CE) 1924/2006<sup class="ref">[10]</sup>); semáforo rojo azúcar &gt;22,5 g y sal &gt;1,5 g/100 g (perfilado FSA/OMS Europa<sup class="ref">[11]</sup>).</li>
+</ul>
+
+<h3>14. Calculadora de bolos (módulo crítico)</h3>
+<div class="eq">B<sub>carb</sub> = H / ICR &nbsp;&nbsp; B<sub>corr</sub> = max(0, (G − G<sub>obj</sub>) / ISF) &nbsp;&nbsp; D<sub>cruda</sub> = max(0, B<sub>carb</sub> + B<sub>corr</sub> − IOB) &nbsp;&nbsp; D = round(D<sub>cruda</sub>/0,5)×0,5</div>
+<ul>
+<li>Parámetros ICR/ISF/objetivo/duración según práctica clínica estándar (ADA Standards of Care; pautas ISPAD para DT1).<sup class="ref">[4][26]</sup></li>
+<li><b>Guarda 1:</b> G &lt; 70 mg/dL → dosis forzada a 0 + alerta de hipoglucemia.</li>
+<li><b>Guarda 2:</b> D &gt; 15 UI → aviso de dosis alta (doble confirmación implícita).</li>
+<li><b>Bloqueo por diseño:</b> el módulo queda deshabilitado hasta que el usuario declara validación con su equipo (Ajustes → «Calculadora validada»). Es una medida de gestión de riesgos (ISO 14971), no un sustituto de la prescripción.</li>
+</ul>
+
+<h3>15. Insulina activa (IOB)</h3>
+<p>La app <b>no estima IOB automáticamente</b> (variabilidad metabólica e incertidumbre de absorción): ofrece modelo exponencial orientativo de análogo rápido con t½ ≈ 90 min:</p>
+<div class="eq">IOB(t) = D × 2<sup>−t/t½</sup> &nbsp;→&nbsp; 2 h ≈ 25 % · 3 h ≈ 12,5 % · 4–5 h ≈ despreciable</div>
+<p>Farmacocinética orientativa de insulinas ultrarrápidas (lispro/aspart/glulisina); el valor clínico debe proceder del protocolo del centro.<sup class="ref">[4][26]</sup></p>
+
+<h3>16. Antropometría, adherencia y cribados</h3>
+<table>
+<tr><th>Cálculo</th><th>Fórmula / criterio</th><th>Fuente</th></tr>
+<tr><td>IMC</td><td>masa (kg) / talla (m)²; sobrepeso ≥25, obesidad ≥30</td><td>OMS<sup class="ref">[5]</sup></td></tr>
+<tr><td>Perímetro abdominal</td><td>Corte europeo: &gt;94 cm (H) / &gt;80 cm (M) = riesgo aumentado</td><td>IDF 2006<sup class="ref">[6]</sup></td></tr>
+<tr><td>Actividad física</td><td>Objetivo ≥150 min/semana moderada</td><td>OMS 2020 / ADA<sup class="ref">[4][5]</sup></td></tr>
+<tr><td>Tensión arterial</td><td>Objetivo &lt;130/80 mmHg en persona con diabetes</td><td>ADA 2025<sup class="ref">[4]</sup></td></tr>
+<tr><td>Adherencia (7 d)</td><td>A = min(100, n<sub>tomadas</sub> / (k·7) × 100)</td><td>Diseño interno (pauta diaria)</td></tr>
+<tr><td>Cribados anuales</td><td>Verde Δ≤365 d · ámbar &gt;365 · rojo sin fecha (fondo de ojo, riñón, pie, lípidos)</td><td>ADA Standards of Care<sup class="ref">[4]</sup></td></tr>
+</table>
+
+<h3>17. Escáner y datos externos</h3>
+<ul>
+<li><b>Detección:</b> API nativa <code>BarcodeDetector</code> con fallback a librería JS (ZXing).<sup class="ref">[25]</sup> Requiere contexto seguro (HTTPS) y permiso de cámara.</li>
+<li><b>Validación EAN-13:</b> d₁₃ = (10 − (Σ pares×3 + Σ impares) mod 10) mod 10 — GS1 General Specifications.<sup class="ref">[13]</sup></li>
+<li><b>Fuente nutricional:</b> Open Food Facts API v2 <code>world.openfoodfacts.org/api/v2/product/{EAN}.json</code> (campos hc, sugars, fat, saturated fat, salt, fiber, protein, nutriscore, nova).<sup class="ref">[14]</sup> Datos bajo licencias abiertas del proyecto ODbL.</li>
+<li><b>Edulcorantes (IDA, mg/kg/día):</b> aspartamo 40 · sucralosa 15 · sacarina 5 · glucósidos de esteviol 4 — monografías JECFA/EFSA.<sup class="ref">[12]</sup></li>
+</ul>
+
+<!-- ============ PARTE III ============ -->
+<h2 id="p3">Parte III · Geometría de gráficas (SVG)</h2>
+
+<h3>18. Sistema de coordenadas</h3>
+<div class="eq">x(h) = x₀ + (h/24)·W<sub>plot</sub> &nbsp;&nbsp; y(v) = y₀ + ((v<sub>max</sub> − v)/(v<sub>max</sub> − v<sub>min</sub>))·H<sub>plot</sub></div>
+<p>Rango vertical estándar del AGP: 40–400 mg/dL; <code>viewBox</code> para escalado independiente de resolución (formato estandarizado AGP).<sup class="ref">[2]</sup></p>
+
+<h3>19. Componentes visuales</h3>
+<table>
+<tr><th>Componente</th><th>Construcción</th></tr>
+<tr><td>Donut TIR</td><td>Circunferencia L = 2πr; cada segmento por <code>stroke-dasharray</code> con longitud Lᵢ = (Pᵢ/100)·L y <code>stroke-dashoffset</code> acumulado. Colores: verde/ámbar/rojo según §12.</td></tr>
+<tr><td>AGP</td><td>1) datos en 24 (o 48) buckets horarios; 2) percentiles P5, P25, P50, P75, P95 por bucket (tipo 7<sup class="ref">[18]</sup>); 3) polígonos apilados: banda clara P5–P95 (opacidad baja), oscura P25–P75 (mayor), mediana P50 como trazo grueso; 4) banda fija 70–180.</td></tr>
+<tr><td>Sparklines</td><td>Autoescalado a min/max locales del tramo (peso 90 d, tensión…); sin ejes, solo forma de tendencia.</td></tr>
+<tr><td>Curvas diarias</td><td>Ventana 24 h; puntos conectados linealmente; flechas de tendencia según §12.</td></tr>
+</table>
+
+<h3>20. Accesibilidad (WCAG 2.1)</h3>
+<table>
+<tr><th>Elemento</th><th>Ratio</th><th>Nivel</th></tr>
+<tr><td>Texto principal #0b1220 sobre #f4f7fa</td><td>17,4:1</td><td>AAA ✓</td></tr>
+<tr><td>Texto secundario #64748b</td><td>4,8:1</td><td>AA ✓</td></tr>
+<tr><td>Ámbar #f59e0b sobre blanco</td><td>2,1:1</td><td>Fallo como texto → <b>usado solo como fondo/badge</b>, nunca como color de letra<sup class="ref">[20]</sup></td></tr>
+</table>
+
+<!-- ============ PARTE IV ============ -->
+<h2 id="p4">Parte IV · Calidad, privacidad y validación</h2>
+
+<h3>21. Precisión numérica y temporal</h3>
+<ul>
+<li><b>IEEE-754:</b> comparaciones con tolerancia 1e-9; redondeo a 0,5 UI en dosis y 1 decimal en HC.</li>
+<li><b>Días civiles</b> (no división por 86.400.000 ms) para ventanas de 7/14/90/365 días: robusto ante cambios de hora (DST) conforme a Intl/ECMA-402.<sup class="ref">[24]</sup></li>
+<li><b>GCM:</b> la etiqueta de autenticidad hace que un blob corrupto sea ilegible (fail-safe: nunca datos en claro parciales).</li>
+</ul>
+
+<h3>22. Privacidad y RGPD (inventario técnico)</h3>
+<table>
+<tr><th>Categoría</th><th>Base jurídica</th><th>Ubicación</th><th>Retención</th><th>Cesión</th></tr>
+<tr><td>Datos de salud (glucosa, comidas, insulina, medidas)</td><td>Consentimiento explícito art. 9.2.a RGPD (prestado al crear la cuenta; revocable con el borrado)</td><td>Bóveda local cifrada</td><td>Hasta supresión por el usuario</td><td>Ninguna</td></tr>
+<tr><td>Metadatos de cuenta (usuario, rol, salt)</td><td>Ejecución del servicio local</td><td>localStorage</td><td>Igual</td><td>Ninguna</td></tr>
+<tr><td>Mensajes/pautas de Consulta</td><td>Consentimiento + interés legítimo del paciente</td><td>Bóveda local; <b>al enviar</b>, pasan al canal elegido (correo/WhatsApp)</td><td>Registro local ilimitado; canal externo: política del canal</td><td>El propio usuario al enviar</td></tr>
+<tr><td>Apps enlazadas (Re-Late ×4) y videovisita</td><td>—</td><td>El dispositivo del usuario; sin transferencia entre apps</td><td>—</td><td>Ninguna automática</td></tr>
+</table>
+<ul>
+<li><b>Principios aplicados:</b> minimización (solo lo necesario), limitación de plazo (todo local, borrable), integridad/confidencialidad (AES-256-GCM, auto-bloqueo), portabilidad (export/import JSON), supresión (borrado total irreversible).</li>
+<li><b>No hay:</b> cookies de terceros, analítica, publicidad, servidores propios, transferencias internacionales.</li>
+<li><b>Brechas:</b> el modelo de amenaza principal es la pérdida/robo del dispositivo (mitigado por bloqueo del equipo + bóveda) y la debilidad de contraseña (sin recuperación ni lista de intentos: mejora pendiente §24). El envío por canales no clínicos queda informado al usuario en la propia app.</li>
+<li><b>DPO/responsable:</b> en el modelo actual (software abierto, uso personal, sin flujo de datos hacia el autor) no hay tratamiento por cuenta ajena; si se comercializa como producto sanitario, el expediente deberá definir responsable, DPO, contrato con centros y evaluación de impacto (EIPD art. 35).</li>
+</ul>
+
+<h3>23. Expediente de validación sanitaria (estado documental)</h3>
+<p>Clasificación prevista: <b>producto sanitario software, clase IIa</b> (regla 12 MDR: software que puede provocar decisiones que conducan a deterioro grave).<sup class="ref">[21]</sup></p>
+<table>
+<tr><th>Documento</th><th>Norma</th><th>Estado</th><th>Notas</th></tr>
+<tr><td>Manual de usuario (IFU)</td><td>MDR 2017/745</td><td><span class="badge b-ok">Existe</span></td><td>manual-usuario.html v1.6.6</td></tr>
+<tr><td>Especificación técnica y trazabilidad de cálculos</td><td>MDR / IEC 62304</td><td><span class="badge b-ok">Existe</span></td><td>Este documento + §24</td></tr>
+<tr><td>Política de privacidad RGPD</td><td>RGPD</td><td><span class="badge b-ok">Existe</span></td><td>PRIVACY.md</td></tr>
+<tr><td>Licencia y changelog público</td><td>—</td><td><span class="badge b-ok">Existe</span></td><td>LICENSE MIT; CHANGELOG.md (ASCII)</td></tr>
+<tr><td>Análisis de riesgos</td><td>ISO 14971:2019</td><td><span class="badge b-pend">Pendiente</span></td><td>Guardas actuales (bolos, 200 UI, auto-bloqueo) = controles a formalizar</td></tr>
+<tr><td>Evaluación clínica (exactitud glucémica, usabilidad de decisión)</td><td>MDR Anexo XIV</td><td><span class="badge b-pend">Pendiente</span></td><td>Estudio piloto con equipo de endocrinología; referencia: glucosa de laboratorio/SGM validado</td></tr>
+<tr><td>Ingeniería de usabilidad</td><td>IEC 62366-1:2015+A1</td><td><span class="badge b-pend">Pendiente</span></td><td>Formativa y sumativa con usuarios reales</td></tr>
+<tr><td>Ciclo de vida de software y verificación/validación</td><td>IEC 62304:2006+A1:2015</td><td><span class="badge b-pend">Pendiente</span></td><td>Clase de seguridad B propuesta (bolos) / A (resto)</td></tr>
+<tr><td>Sistema de gestión de calidad</td><td>ISO 13485:2016</td><td><span class="badge b-pend">Pendiente</span></td><td>Requerido para clase IIa</td></tr>
+<tr><td>UDI, registro RNPD y declaración UE de conformidad</td><td>MDR / AEMPS</td><td><span class="badge b-pend">Pendiente</span></td><td>Tras organismo notificado</td></tr>
+<tr><td>Vigilancia poscomercialización</td><td>MDR arts. 83–86</td><td><span class="badge b-pend">Pendiente</span></td><td>Plan, PSCPs y trazabilidad de incidentes</td></tr>
+</table>
+
+<h3>24. Limitaciones conocidas y backlog técnico</h3>
+<table>
+<tr><th>Limitación</th><th>Impacto</th><th>Acción prevista</th></tr>
+<tr><td>PBKDF2 150.000 iteraciones</td><td>Frente a 600.000 recomendadas (OWASP)<sup class="ref">[16]</sup>: coste de ataque offline menor</td><td>Subir iteraciones con re-cifrado progresivo al desbloquear</td></tr>
+<tr><td>Autenticación local simple (sin MFA ni registro de intentos)</td><td>No equivale a autenticación certificada</td><td>WebAuthn/PKI cuando exista backend/centro</td></tr>
+<tr><td>Correo/WhatsApp como canal de mensajes</td><td>No es canal clínico seguro</td><td>Integración con portal del centro (validación de canal)</td></tr>
+<tr><td>Sin sincronización multi-dispositivo ni backup cifrado remoto</td><td>Pérdida del dispositivo = pérdida de bóveda (salvo export JSON)</td><td>Export cifrado con passphrase + guía de recuperación</td></tr>
+<tr><td>IOB manual</td><td>Depende de la disciplina del usuario</td><td>Mantener por seguridad; revisar en validación clínica</td></tr>
+<tr><td>Datos demo sin cifrar</td><td>Riesgo de confusión si se usan datos reales en demo</td><td>Banner visible permanente (ya implementado) + bloqueo de importación</td></tr>
+</table>
+
+<!-- ============ PARTE V ============ -->
+<h2 id="p5">Parte V · Matriz de trazabilidad fórmula → fuente</h2>
+<table>
+<tr><th>#</th><th>Cálculo / elemento</th><th>Sección</th><th>Fuente</th></tr>
+<tr><td>1</td><td>Rangos TIR/TBR/TAR y objetivos</td><td>§12</td><td>[1]</td></tr>
+<tr><td>2</td><td>Formato AGP, buckets, percentiles por franja, flechas</td><td>§12, §19</td><td>[2]</td></tr>
+<tr><td>3</td><td>GMI = 3,31 + 0,02392·μ</td><td>§12</td><td>[1][2]</td></tr>
+<tr><td>4</td><td>eAG = 28,7·A1c − 46,7</td><td>§12</td><td>[3]</td></tr>
+<tr><td>5</td><td>Parámetros ICR/ISF/objetivo y lógica de bolo</td><td>§14</td><td>[4][26]</td></tr>
+<tr><td>6</td><td>IMC ≥25/30; actividad ≥150 min</td><td>§16</td><td>[5]</td></tr>
+<tr><td>7</td><td>Perímetro 94/80 cm (Europa)</td><td>§16</td><td>[6]</td></tr>
+<tr><td>8</td><td>IG/CG tablas; defecto 55; maltitol 35</td><td>§13</td><td>[7][8][9]</td></tr>
+<tr><td>9</td><td>Claim «bajo» azúcar/sal</td><td>§13</td><td>[10]</td></tr>
+<tr><td>10</td><td>Umbral «alto» azúcar/sal (semáforo)</td><td>§13</td><td>[11]</td></tr>
+<tr><td>11</td><td>IDA de edulcorantes</td><td>§17</td><td>[12]</td></tr>
+<tr><td>12</td><td>Checksum EAN-13</td><td>§17</td><td>[13]</td></tr>
+<tr><td>13</td><td>Endpoint y campos nutricionales</td><td>§17</td><td>[14]</td></tr>
+<tr><td>14</td><td>AES-256-GCM / PBKDF2</td><td>§3</td><td>[15][17]</td></tr>
+<tr><td>15</td><td>Iteraciones PBKDF2 (mejora pendiente)</td><td>§3, §24</td><td>[16]</td></tr>
+<tr><td>16</td><td>Percentiles tipo 7</td><td>§11, §19</td><td>[18]</td></tr>
+<tr><td>17</td><td>Factores 18,0182 y 2,542</td><td>§10</td><td>[19]</td></tr>
+<tr><td>18</td><td>Contraste de color</td><td>§20</td><td>[20]</td></tr>
+<tr><td>19</td><td>Clasificación IIa y expediente</td><td>§23</td><td>[21]</td></tr>
+<tr><td>20</td><td>Días civiles / Intl</td><td>§21</td><td>[24]</td></tr>
+<tr><td>21</td><td>BarcodeDetector / ZXing / SW / Cache</td><td>§8, §17</td><td>[25]</td></tr>
+</table>
+
+<!-- ============ PARTE VI ============ -->
+<h2 id="p6">Parte VI · Tabla maestra de constantes</h2>
+<table>
+<tr><th>Constante</th><th>Valor</th><th>Origen</th></tr>
+<tr><td>Divisor glucosa</td><td>18,0182 (≈18)</td><td>Masa molar<sup class="ref">[19]</sup></td></tr>
+<tr><td>Factor Na→sal</td><td>2,542</td><td>M(NaCl)/M(Na)<sup class="ref">[19]</sup></td></tr>
+<tr><td>Ventana AGP/TIR</td><td>14 días</td><td>[1][2]</td></tr>
+<tr><td>Objetivo CV</td><td>&lt;36 %</td><td>[1]</td></tr>
+<tr><td>Umbral hipoglucemia</td><td>70 mg/dL (&lt;54 nivel 2)</td><td>[1][4]</td></tr>
+<tr><td>IG desconocido</td><td>55</td><td>Diseño (dieta mixta) [7]</td></tr>
+<tr><td>Maltitol eficaz</td><td>~50 % de sus gramos</td><td>Conservador sobre IG 35 [8]</td></tr>
+<tr><td>Máx. insulina por registro</td><td>200 UI</td><td>Guarda interna (riesgos)</td></tr>
+<tr><td>Aviso dosis alta</td><td>&gt;15 UI</td><td>Guarda interna (riesgos)</td></tr>
+<tr><td>Redondeo dosis</td><td>0,5 UI</td><td>Pasos de pluma</td></tr>
+<tr><td>Pasos de IOB</td><td>t½ ≈ 90 min</td><td>PK análogos rápidos [4][26]</td></tr>
+<tr><td>PBKDF2 iter</td><td>150.000 (→ 600.000 pendiente)</td><td>[15][16]</td></tr>
+<tr><td>Auto-bloqueo</td><td>15 min</td><td>Diseño (privacidad)</td></tr>
+<tr><td>Watchdog debounce</td><td>250 ms</td><td>Diseño (1.6.6)</td></tr>
+<tr><td>Registro visible</td><td>80 entradas</td><td>Diseño (rendimiento)</td></tr>
+<tr><td>Actividad</td><td>≥150 min/sem</td><td>[5]</td></tr>
+<tr><td>Tensión objetivo</td><td>&lt;130/80 mmHg</td><td>[4]</td></tr>
+<tr><td>Cribados</td><td>365 días</td><td>[4]</td></tr>
+</table>
+
+<h2 id="p7">Referencias</h2>
+<ol style="font-size:12.5px">
+<li>Battelino T, et al. <i>Individualizing Glycemic Outcomes Assessment in Diabetes: Consensus (ATTD).</i> Diabetes Care. 2019;42(8):1593–1603.</li>
+<li>Klonoff DC, et al. <i>A Standardized Format for the Ambulatory Glucose Profile (AGP).</i> Diabetes Ther. 2018;9(2):825–838.</li>
+<li>Nathan DM, Kuenen J, Borg C, et al. <i>Translating the A1C Assay Into Mean Glucose Values.</i> Diabetes Care. 2008;31(7):1473–1478 (DCCT).</li>
+<li>American Diabetes Association. <i>Standards of Care in Diabetes — 2025.</i> Diabetes Care. 2025;48(Suppl 1).</li>
+<li>OMS. <i>Directrices sobre actividad física y hábitos sedentarios</i> (2020); clasificación de IMC (2000).</li>
+<li>Alberti KGMM, Zimmet P, Shaw J. <i>Metabolic syndrome: a new world-wide definition (IDF Consensus).</i> Diabet Med. 2006;23:469–480.</li>
+<li>Foster-Powell K, Holt SHA, Brand-Miller JC. <i>International table of glycemic index and glycemic load values: 2002.</i> Am J Clin Nutr. 2002;76(1):5–56.</li>
+<li>Atkinson FS, Foster-Powell K, Brand-Miller JC. <i>International tables of glycemic index and glycemic load values, 2008.</i> Int J Vitam Nutr Res. 2008;78(1):11–42 (maltitol IG ≈35).</li>
+<li>FAO/WHO. <i>Carbohydrates in human nutrition.</i> Report of an Expert Consultation. Roma: FAO; 1998 (Food and Nutrition Report 66).</li>
+<li>Reglamento (CE) n.º 1924/2006, del Parlamento Europeo y del Consejo, de 20 de diciembre de 2006, relativo a las declaraciones nutricionales y de propiedades saludables de los alimentos (Anexo).</li>
+<li>UK Food Standards Agency. <i>Nutrient profiling guidance</i> (semáforo: azúcar &gt;22,5 g/100 g; sal &gt;1,5 g/100 g); adoptado como referencia operativa en la UE.</li>
+<li>JECFA (FAO/OMS) y EFSA NDA. Monografías de ADI: aspartamo 40; sucralosa 15; sacarina 5; glucósidos de esteviol 4 (mg/kg peso/día).</li>
+<li>GS1. <i>GS1 General Specifications</i> — dígito de control EAN-13.</li>
+<li>Open Food Facts. <i>API v2 — Product endpoint</i> (world.openfoodfacts.org/api/v2/product/{barcode}.json).</li>
+<li>NIST. SP 800-38D <i>Recommendation for Block Cipher Modes of Operation: GCM</i>; SP 800-132 <i>Recommendation for Password-Based Key Derivation</i>.</li>
+<li>OWASP. <i>Password Storage Cheat Sheet</i> (recomendación vigente: PBKDF2-HMAC-SHA256 ≥ 600.000 iteraciones).</li>
+<li>W3C. <i>Web Crypto API</i>; <i>Secure Contexts</i> (HTTPS requerido para crypto.subtle y cámara).</li>
+<li>Hyndman RJ, Fan Y. <i>Sample Quantiles in Statistical Packages.</i> J Am Stat Assoc. 1996;91(436):1806–1817 (tipo 7).</li>
+<li>IUPAC. <i>Standard Atomic Weights</i> (Na 22,990; Cl 35,45; C 12,011; H 1,008; O 15,999).</li>
+<li>W3C. <i>Web Content Accessibility Guidelines (WCAG) 2.1</i> — criterios 1.4.3/1.4.6.</li>
+<li>Reglamento (UE) 2017/745 (MDR), Regla 12 del Anexo VIII; ISO 14971:2019; IEC 62366-1:2015+A1:2020; IEC 62304:2006+A1:2015; ISO 13485:2016.</li>
+<li>Reglamento (UE) 2016/679 (RGPD), art. 9.2.a; Directrices 05/2020 del CEPD sobre consentimiento.</li>
+<li>AEMPS. <i>Guía de software como producto sanitario</i> y Registro General de Productos Sanitarios (RNPD).</li>
+<li>ECMA-402 <i>Intl API</i> / ECMA-262: manipulación de días civiles y calendarios locales.</li>
+<li>W3C/Mozilla: <i>Barcode Detection API</i>; <i>ZXing-js</i>; <i>Service Workers</i> y <i>Cache API</i> (MDN/W3C).</li>
+<li>ISPAD. <i>Clinical Practice Consensus Guidelines 2022</i> (insulina, recuento de HC, conteo de IOB).</li>
+</ol>
+
+<footer>
+GlucoLuz v1.6.6 · Manual técnico · Diciembre 2026 · © Miguel Ángel Layunta López · Licencia MIT.<br>
+Documento de especificación técnica. Software pendiente de validación como producto sanitario (MDR 2017/745).<br>
+https://miguel-angel-layunta-lopez.github.io/glucoluz/
+</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script>
+(function(){
+var url='https://miguel-angel-layunta-lopez.github.io/glucoluz/';
+var box=document.getElementById('qr');
+try{
+  var qr=qrcode(0,'M'); qr.addData(url); qr.make();
+  box.innerHTML=qr.createSvgTag({cellSize:3,margin:2,scalable:true})+'<p>Escanea para abrir la app</p>';
+}catch(e){
+  box.innerHTML='<p style="font-size:11px;word-break:break-all">glucoluz:<br>'+url+'</p>';
+}
+})();
+</script>
+</body>
+</html>
